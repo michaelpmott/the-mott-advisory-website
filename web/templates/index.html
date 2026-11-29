@@ -1,0 +1,86 @@
+{{define "content"}}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">{{.Tagline}} for Mid-Market Companies</p>
+    <h1>Make Salesforce something your business can rely on again.</h1>
+    <p class="lede">{{.BusinessName}} gives growing companies senior Salesforce leadership: an honest look at what’s holding your org back, a practical plan to fix it, and someone accountable for keeping it healthy.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#contact">Start a conversation</a>
+      <a class="btn btn-ghost" href="#services">See how I help</a>
+    </div>
+  </div>
+</section>
+
+<section class="symptoms">
+  <div class="container symptoms-grid">
+    <div>
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Salesforce shouldn’t feel like something your team has to work around.</h2>
+      <p class="section-intro">If any of these ring true, your org has outgrown the way it was built.</p>
+    </div>
+    <ul class="symptom-list">
+      {{range .Symptoms}}<li>{{.}}</li>{{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="container">
+    <p class="eyebrow">Why fractional</p>
+    <h2>The expertise of a senior architect, scaled to what you need.</h2>
+    <div class="benefit-grid">
+      {{range .Benefits}}
+      <article class="benefit">
+        <h3>{{.Title}}</h3>
+        <p>{{.Description}}</p>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <p class="eyebrow">Where I help</p>
+    <h2>Focused on the problems that slow mid-market orgs down.</h2>
+    <div class="card-grid">
+      {{range $i, $s := .Services}}
+      <article class="card">
+        <span class="card-num">0{{inc $i}}</span>
+        <h3>{{$s.Title}}</h3>
+        <p>{{$s.Description}}</p>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="approach">
+  <div class="container">
+    <p class="eyebrow">The engagement</p>
+    <h2>A clear plan first, then steady oversight.</h2>
+    <div class="phases">
+      {{range .Phases}}
+      <article class="phase">
+        <div class="phase-head">
+          <span class="phase-label">{{.Label}}</span>
+          <span class="phase-timing">{{.Timing}}</span>
+        </div>
+        <h3>{{.Title}}</h3>
+        <ul>
+          {{range .Points}}<li>{{.}}</li>{{end}}
+        </ul>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container contact-inner">
+    <h2>Start with a conversation.</h2>
+    <p>Tell me what’s happening in your org. I’ll give you an honest read on where the risks are and whether a fractional architect is the right fit.</p>
+    <a class="btn btn-light" href="mailto:{{.ContactEmail}}?subject=Salesforce%20Architecture%20Conversation">{{.ContactEmail}}</a>
+  </div>
+</section>
+{{end}}

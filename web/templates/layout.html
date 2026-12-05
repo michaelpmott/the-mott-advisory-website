@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {{- with .GTMID}}
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',{{.}});</script>
+  <!-- End Google Tag Manager -->
+  {{- end}}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{block "title" .}}{{.BusinessName}} | {{.Tagline}}{{end}}</title>
   <meta name="description" content="{{block "description" .}}Fractional Salesforce Architect for mid-market companies. Org governance, technical debt, and risk oversight without the cost of a full-time hire.{{end}}">
@@ -11,6 +20,11 @@
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+  {{- with .GTMID}}
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{.}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  {{- end}}
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="/">{{.BusinessName}}</a>

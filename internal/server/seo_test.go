@@ -51,3 +51,24 @@ func TestSitemap(t *testing.T) {
 		}
 	}
 }
+
+func TestTagManagerOnlyInProduction(t *testing.T) {
+	for _, c := range []struct {
+		env  string
+		want bool
+	}{{"production", true}, {"development", false}} {
+		h, err := New(config.Config{Env: c.env, GTMID: "GTM-TEST123"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, path := range []string{"/", "/blog", "/nope"} {
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+			body := rec.Body.String()
+			got := strings.Contains(body, `'dataLayer',"GTM-TEST123"`) && strings.Contains(body, "ns.html?id=GTM-TEST123")
+			if got != c.want {
+				t.Errorf("%s %s: tag manager present=%v, want %v", c.env, path, got, c.want)
+			}
+		}
+	}
+}

@@ -21,15 +21,19 @@ type Site struct {
 	Tagline      string
 	BookingURL   string
 	Year         int
+	// GTMID is the Google Tag Manager container ID. Empty means the page
+	// loads no analytics.
+	GTMID string
 }
 
 // NewSite returns the shared layout data.
-func NewSite(bookingURL string) Site {
+func NewSite(bookingURL, gtmID string) Site {
 	return Site{
 		BusinessName: "The Mott Advisory",
 		Tagline:      "Fractional Salesforce Architecture",
 		BookingURL:   bookingURL,
 		Year:         time.Now().Year(),
+		GTMID:        gtmID,
 	}
 }
 
@@ -43,9 +47,9 @@ type Page struct {
 }
 
 // Home returns the landing page content.
-func Home(contactEmail, bookingURL string) Page {
+func Home(site Site, contactEmail string) Page {
 	return Page{
-		Site:         NewSite(bookingURL),
+		Site:         site,
 		ContactEmail: contactEmail,
 		Symptoms: []string{
 			"Leadership has stopped trusting the pipeline numbers.",

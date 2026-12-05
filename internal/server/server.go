@@ -101,10 +101,16 @@ func mustSub(fsys fs.FS, dir string) fs.FS {
 	return sub
 }
 
-func (s *Server) site() content.Site { return content.NewSite(s.cfg.BookingURL) }
+func (s *Server) site() content.Site {
+	var gtmID string
+	if !s.cfg.Development() {
+		gtmID = s.cfg.GTMID
+	}
+	return content.NewSite(s.cfg.BookingURL, gtmID)
+}
 
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusOK, "index.html", content.Home(s.cfg.ContactEmail, s.cfg.BookingURL))
+	s.render(w, http.StatusOK, "index.html", content.Home(s.site(), s.cfg.ContactEmail))
 }
 
 func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {

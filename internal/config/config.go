@@ -18,6 +18,9 @@ type Config struct {
 	// SiteURL is the public origin, without a trailing slash, used for
 	// absolute URLs in sitemap.xml and robots.txt.
 	SiteURL string
+	// GTMID is the Google Tag Manager container ID. It's only used in
+	// production, so local and preview visits don't count in analytics.
+	GTMID string
 	// Env is "development" or "production". Development shows draft blog
 	// posts, labeled as drafts, so they can be reviewed before publishing.
 	Env string
@@ -40,6 +43,7 @@ func Load() (Config, error) {
 		ContactEmail: getenv("CONTACT_EMAIL", "hello@example.com"),
 		BookingURL:   getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
 		SiteURL:      strings.TrimRight(getenv("SITE_URL", "https://themottadvisory.com"), "/"),
+		GTMID:        getenv("GTM_ID", "GTM-57392LZ4"),
 		Env:          getenv("APP_ENV", "production"),
 	}, nil
 }

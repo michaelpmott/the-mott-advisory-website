@@ -15,11 +15,27 @@ type Phase struct {
 	Points []string
 }
 
-type Page struct {
+// Site is the data every page's layout needs.
+type Site struct {
 	BusinessName string
 	Tagline      string
-	ContactEmail string
+	BookingURL   string
 	Year         int
+}
+
+// NewSite returns the shared layout data.
+func NewSite(bookingURL string) Site {
+	return Site{
+		BusinessName: "The Mott Advisory",
+		Tagline:      "Fractional Salesforce Architecture",
+		BookingURL:   bookingURL,
+		Year:         time.Now().Year(),
+	}
+}
+
+type Page struct {
+	Site
+	ContactEmail string
 	Symptoms     []string
 	Benefits     []Item
 	Services     []Item
@@ -27,12 +43,10 @@ type Page struct {
 }
 
 // Home returns the landing page content.
-func Home(contactEmail string) Page {
+func Home(contactEmail, bookingURL string) Page {
 	return Page{
-		BusinessName: "The Mott Advisory",
-		Tagline:      "Fractional Salesforce Architecture",
+		Site:         NewSite(bookingURL),
 		ContactEmail: contactEmail,
-		Year:         time.Now().Year(),
 		Symptoms: []string{
 			"Leadership has stopped trusting the pipeline numbers.",
 			"Every release comes with a round of “what broke this time?”",

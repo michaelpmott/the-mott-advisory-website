@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{.BusinessName}} | {{.Tagline}}</title>
-  <meta name="description" content="Fractional Salesforce Architect for mid-market companies. Org governance, technical debt, and risk oversight without the cost of a full-time hire.">
+  <title>{{block "title" .}}{{.BusinessName}} | {{.Tagline}}{{end}}</title>
+  <meta name="description" content="{{block "description" .}}Fractional Salesforce Architect for mid-market companies. Org governance, technical debt, and risk oversight without the cost of a full-time hire.{{end}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,9 +15,10 @@
     <div class="container nav">
       <a class="brand" href="/">{{.BusinessName}}</a>
       <nav>
-        <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a class="btn btn-small" href="#contact">Get in touch</a>
+        <a href="/#services">Services</a>
+        <a href="/#approach">Approach</a>
+        <a href="/blog">Blog</a>
+        <a class="btn btn-small" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a call</a>
       </nav>
     </div>
   </header>

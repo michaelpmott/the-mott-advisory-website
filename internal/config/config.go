@@ -1,19 +1,43 @@
-// Package config loads runtime settings from the environment.
+// Package config loads runtime settings from the environment and an optional
+// .env file.
 package config
 
-import "os"
+import (
+	"bufio"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"strings"
+)
 
 type Config struct {
 	Port         string
 	ContactEmail string
+	BookingURL   string
+	// Env is "development" or "production". Development shows draft blog
+	// posts, labeled as drafts, so they can be reviewed before publishing.
+	Env string
 }
 
+// Development reports whether the site runs in development mode. Anything
+// other than APP_ENV=development, including no value, is production, so a
+// deploy that forgets the setting never shows drafts.
+func (c Config) Development() bool { return c.Env == "development" }
+
 // Load reads configuration from environment variables, applying defaults.
-func Load() Config {
+// A .env file in the working directory, if there is one, fills in variables
+// the environment doesn't already set.
+func Load() (Config, error) {
+	if err := loadDotEnv(".env"); err != nil {
+		return Config{}, err
+	}
 	return Config{
 		Port:         getenv("PORT", "8080"),
 		ContactEmail: getenv("CONTACT_EMAIL", "hello@example.com"),
-	}
+		BookingURL:   getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
+		Env:          getenv("APP_ENV", "production"),
+	}, nil
 }
 
 func getenv(key, fallback string) string {
@@ -21,4 +45,40 @@ func getenv(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+// loadDotEnv sets variables from a file of KEY=VALUE lines. Blank lines and
+// lines starting with # are skipped, and a value may be wrapped in single or
+// double quotes. Variables already set in the environment win, so a real
+// environment always overrides the file. A missing file is not an error.
+func loadDotEnv(path string) error {
+	f, err := os.Open(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	sc := bufio.NewScanner(f)
+	for n := 1; sc.Scan(); n++ {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		key, val, ok := strings.Cut(strings.TrimPrefix(line, "export "), "=")
+		key = strings.TrimSpace(key)
+		if !ok || key == "" {
+			return fmt.Errorf("%s line %d: want KEY=VALUE", path, n)
+		}
+		val = strings.TrimSpace(val)
+		if len(val) >= 2 && (val[0] == '"' || val[0] == '\'') && val[len(val)-1] == val[0] {
+			val = val[1 : len(val)-1]
+		}
+		if _, set := os.LookupEnv(key); !set {
+			os.Setenv(key, val)
+		}
+	}
+	return sc.Err()
 }

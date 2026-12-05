@@ -5,7 +5,7 @@
     <h1>Make Salesforce something your business can rely on again.</h1>
     <p class="lede">{{.BusinessName}} gives growing companies senior Salesforce leadership: an honest look at what’s holding your org back, a practical plan to fix it, and someone accountable for keeping it healthy.</p>
     <div class="hero-actions">
-      <a class="btn" href="#contact">Start a conversation</a>
+      <a class="btn" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
       <a class="btn btn-ghost" href="#services">See how I help</a>
     </div>
   </div>
@@ -78,9 +78,9 @@
 
 <section id="contact" class="contact">
   <div class="container contact-inner">
-    <h2>Start with a conversation.</h2>
-    <p>Tell me what’s happening in your org. I’ll give you an honest read on where the risks are and whether a fractional architect is the right fit.</p>
-    <a class="btn btn-light" href="mailto:{{.ContactEmail}}?subject=Salesforce%20Architecture%20Conversation">{{.ContactEmail}}</a>
+    <h2>Book a discovery call.</h2>
+    <p>A short call to talk through what’s happening in your org. You’ll get an honest read on where the risks are and whether a fractional architect is the right fit.</p>
+    <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
   </div>
 </section>
 {{end}}

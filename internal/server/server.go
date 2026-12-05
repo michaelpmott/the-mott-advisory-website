@@ -12,61 +12,138 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 
+	sitecontent "github.com/michaelmott/the_mott_advisory/content"
+	"github.com/michaelmott/the_mott_advisory/internal/blog"
 	"github.com/michaelmott/the_mott_advisory/internal/config"
 	"github.com/michaelmott/the_mott_advisory/internal/content"
 	"github.com/michaelmott/the_mott_advisory/web"
 )
 
+// pages are the templates rendered inside layout.html. Each defines its own
+// "content" block, so each gets its own template set.
+var pages = []string{"index.html", "blog_index.html", "blog_post.html", "not_found.html"}
+
 type Server struct {
-	cfg  config.Config
-	tmpl *template.Template
+	cfg   config.Config
+	pages map[string]*template.Template
+	blog  *blog.Store
 }
 
-// New parses templates and returns the site's HTTP handler.
+type blogIndexData struct {
+	content.Site
+	Posts []blog.Post
+}
+
+type blogPostData struct {
+	content.Site
+	Post blog.Post
+}
+
+// New parses templates, loads blog posts, and returns the site's HTTP handler.
 func New(cfg config.Config) (http.Handler, error) {
-	funcs := template.FuncMap{"inc": func(i int) int { return i + 1 }}
-	tmpl, err := template.New("").Funcs(funcs).ParseFS(web.TemplateFS, "templates/*.html")
+	tmpls, err := parsePages()
 	if err != nil {
-		return nil, fmt.Errorf("parse templates: %w", err)
+		return nil, err
 	}
 
-	staticRoot, err := fs.Sub(web.StaticFS, "static")
+	posts, err := blog.Load(mustSub(sitecontent.BlogFS, "blog"), cfg.Development())
 	if err != nil {
-		return nil, fmt.Errorf("static fs: %w", err)
+		return nil, err
 	}
 
-	s := &Server{cfg: cfg, tmpl: tmpl}
+	s := &Server{cfg: cfg, pages: tmpls, blog: posts}
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.Compress(5))
+	if cfg.Development() {
+		log.Print("development mode: draft posts are visible and pages are marked noindex")
+		r.Use(noIndex)
+	}
 
 	r.Get("/", s.handleHome)
+	r.Get("/blog", s.handleBlogIndex)
+	r.Get("/blog/{slug}", s.handleBlogPost)
 	r.Get("/healthz", handleHealth)
-	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.FS(staticRoot))))
+	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.FS(mustSub(web.StaticFS, "static")))))
+	r.NotFound(s.handleNotFound)
 
 	return r, nil
 }
 
+func parsePages() (map[string]*template.Template, error) {
+	funcs := template.FuncMap{"inc": func(i int) int { return i + 1 }}
+	base, err := template.New("").Funcs(funcs).ParseFS(web.TemplateFS, "templates/layout.html")
+	if err != nil {
+		return nil, fmt.Errorf("parse layout: %w", err)
+	}
+
+	tmpls := make(map[string]*template.Template, len(pages))
+	for _, page := range pages {
+		t, err := template.Must(base.Clone()).ParseFS(web.TemplateFS, "templates/"+page)
+		if err != nil {
+			return nil, fmt.Errorf("parse %s: %w", page, err)
+		}
+		tmpls[page] = t
+	}
+	return tmpls, nil
+}
+
+func mustSub(fsys fs.FS, dir string) fs.FS {
+	sub, err := fs.Sub(fsys, dir)
+	if err != nil {
+		panic(err)
+	}
+	return sub
+}
+
+func (s *Server) site() content.Site { return content.NewSite(s.cfg.BookingURL) }
+
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
-	s.render(w, "layout", content.Home(s.cfg.ContactEmail))
+	s.render(w, http.StatusOK, "index.html", content.Home(s.cfg.ContactEmail, s.cfg.BookingURL))
+}
+
+func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
+	s.render(w, http.StatusOK, "blog_index.html", blogIndexData{Site: s.site(), Posts: s.blog.All()})
+}
+
+func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
+	post, ok := s.blog.Get(chi.URLParam(r, "slug"))
+	if !ok {
+		s.handleNotFound(w, r)
+		return
+	}
+	s.render(w, http.StatusOK, "blog_post.html", blogPostData{Site: s.site(), Post: post})
+}
+
+func (s *Server) handleNotFound(w http.ResponseWriter, r *http.Request) {
+	s.render(w, http.StatusNotFound, "not_found.html", s.site())
+}
+
+// noIndex keeps search engines away from a development site showing drafts.
+func noIndex(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		next.ServeHTTP(w, r)
+	})
 }
 
 func handleHealth(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("ok"))
 }
 
-// render executes a template into a buffer first so a failed render
+// render executes a page into a buffer first so a failed render
 // doesn't send a partial page with a 200 status.
-func (s *Server) render(w http.ResponseWriter, name string, data any) {
+func (s *Server) render(w http.ResponseWriter, status int, page string, data any) {
 	var buf bytes.Buffer
-	if err := s.tmpl.ExecuteTemplate(&buf, name, data); err != nil {
-		log.Printf("render %s: %v", name, err)
+	if err := s.pages[page].ExecuteTemplate(&buf, "layout", data); err != nil {
+		log.Printf("render %s: %v", page, err)
 		http.Error(w, "internal server error", http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(status)
 	buf.WriteTo(w)
 }

@@ -1,0 +1,24 @@
+{{define "title"}}Blog | {{.BusinessName}}{{end}}
+{{define "description"}}Notes on Salesforce architecture, governance, and keeping orgs healthy from {{.BusinessName}}.{{end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">Blog</p>
+    <h1>Notes on Salesforce architecture.</h1>
+  </div>
+</section>
+
+<section class="blog-list">
+  <div class="container narrow">
+    {{range .Posts}}
+    <article class="post-summary">
+      <time datetime="{{.Date.Format "2006-01-02"}}">{{.Date.Format "January 2, 2006"}}</time>{{if .Draft}} <span class="draft-badge">Draft</span>{{end}}
+      <h2><a href="/blog/{{.Slug}}">{{.Title}}</a></h2>
+      {{with .Description}}<p>{{.}}</p>{{end}}
+    </article>
+    {{else}}
+    <p class="empty">No posts yet. Check back soon.</p>
+    {{end}}
+  </div>
+</section>
+{{end}}

@@ -28,7 +28,7 @@ Releases break things for a short list of reasons:
 Every change going out is written down: what it is, why it's needed, who requested it, and which objects it touches. A shared spreadsheet works fine.
 
 **2. Check dependencies before building.**
-For any change to a field, Flow, or rule, check what else uses it. Salesforce's "Where is this used?" tool and your [automation inventory](/blog/automation-inventory) help here.
+For any change to a field, Flow, or rule, check what else uses it. Salesforce's "Where is this used?" tool and your [automation inventory](/blog/the-automation-inventory) help here.
 
 **3. Test in a sandbox that resembles production.**
 Refresh sandboxes regularly. Test with realistic data, including records with missing values, old record types, and bulk updates.

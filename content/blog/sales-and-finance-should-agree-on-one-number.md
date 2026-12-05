@@ -58,4 +58,4 @@ A simple report that lines up Salesforce bookings with finance's records, deal b
 
 When the definitions are clear and the system enforces them, the quarter-end argument turns into a quick check. Leadership gets one number they can rely on, or two clearly explained numbers that reconcile.
 
-That's often the single biggest step toward [rebuilding trust in your pipeline](/blog/pipeline-number-trust) and the reports that come from it.
+That's often the single biggest step toward [rebuilding trust in your pipeline](/blog/why-your-board-doesnt-believe-your-pipeline-number) and the reports that come from it.

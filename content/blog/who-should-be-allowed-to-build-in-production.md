@@ -60,4 +60,4 @@ A short review of who has admin rights and powerful permissions catches drift be
 
 Reducing admin access can feel like a trust issue, and people sometimes take it personally. It helps to explain the reason: this isn't about who can be trusted. It's about making sure changes to a system the whole business depends on go through a deliberate, visible process.
 
-When only a few people can build in production, and they follow a [simple release process](/blog/release-what-broke), the org becomes much more stable, and much easier to explain when something does go wrong.
+When only a few people can build in production, and they follow a [simple release process](/blog/every-release-shouldnt-come-with-what-broke-this-time), the org becomes much more stable, and much easier to explain when something does go wrong.

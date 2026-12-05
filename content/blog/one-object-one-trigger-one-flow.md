@@ -43,7 +43,7 @@ Within each, use clear decision elements and subflows so each business rule is e
 
 ## Documentation is part of the structure
 
-Every automation should have a description that explains the business reason, not just the mechanics. And someone should be able to produce a short list of everything that runs on save for each core object. If that list doesn't exist, I've written about [building an automation inventory](/blog/automation-inventory).
+Every automation should have a description that explains the business reason, not just the mechanics. And someone should be able to produce a short list of everything that runs on save for each core object. If that list doesn't exist, I've written about [building an automation inventory](/blog/the-automation-inventory).
 
 ## What about one Flow per object?
 

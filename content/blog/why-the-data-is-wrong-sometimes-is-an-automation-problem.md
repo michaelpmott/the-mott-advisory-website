@@ -43,7 +43,7 @@ A Flow meant to run only when Stage changes actually runs on every edit, recalcu
 Field history tracking shows who changed a field and when. If the change was made by a system user or an integration user, you've learned a lot already. If it was made at the same moment as another change, automation is likely.
 
 **3. List everything that can touch the field.**
-Use your [automation inventory](/blog/automation-inventory), or build one for that object. Include Flows, Apex, legacy rules, integrations, and managed packages.
+Use your [automation inventory](/blog/the-automation-inventory), or build one for that object. Include Flows, Apex, legacy rules, integrations, and managed packages.
 
 **4. Reproduce it in a sandbox.**
 Recreate the conditions: the same type of user, the same starting values, the same kind of update. Turn on debug logs to see exactly which automation ran and in what order.

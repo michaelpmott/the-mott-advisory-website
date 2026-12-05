@@ -34,7 +34,7 @@ You don't need a perfect org before using AI. But a few areas matter more than o
 Start with the records your first use case depends on. Fix duplicates, fill critical gaps, and make sure key fields have one clear meaning.
 
 **2. Automation on those same objects.**
-Know exactly what runs when a record is saved. If you don't have an [automation inventory](/blog/automation-inventory), build one before an agent starts making updates.
+Know exactly what runs when a record is saved. If you don't have an [automation inventory](/blog/the-automation-inventory), build one before an agent starts making updates.
 
 **3. Access and security.**
 Review who can see what, especially for sensitive data. Agents inherit the access they're given, so get it right before they're switched on.

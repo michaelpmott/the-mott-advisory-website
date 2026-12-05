@@ -23,7 +23,7 @@ Migration is the best chance you'll get to rethink how automation on each object
 ## A migration plan that works
 
 **1. Inventory everything.**
-List every active Workflow Rule and Process Builder process, by object. For each one, note what triggers it and what it does. If you don't have an inventory of your current automation, [start there](/blog/automation-inventory).
+List every active Workflow Rule and Process Builder process, by object. For each one, note what triggers it and what it does. If you don't have an inventory of your current automation, [start there](/blog/the-automation-inventory).
 
 **2. Retire what's no longer needed.**
 In most orgs, a real share of legacy automation is no longer doing anything useful: sending emails nobody reads, updating fields nobody uses, supporting processes that changed years ago. Turn those off rather than migrating them.

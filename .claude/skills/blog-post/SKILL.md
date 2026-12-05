@@ -78,8 +78,13 @@ Opening paragraph that names the problem...
 - Set `draft: true` so the user can review the post. Drafts show in
   development (`APP_ENV=development`), labeled as drafts, and are hidden in
   production. Set `draft: false` only when the user asks to publish.
-- Slug: short, lowercase, hyphenated keywords from the title, such as
-  `pipeline-numbers-trust.md`. Don't add dates or stop words.
+- Slug: the title, lowercased and hyphenated, so the URL reads like the title.
+  Drop apostrophes and quotes, turn other punctuation into hyphens, and leave
+  out any subtitle after a colon or aside in parentheses. Keep the title's word
+  order and stay within about 8 words, trimming filler at the start or end if
+  needed. For example, "Why your board doesn't believe your pipeline number"
+  becomes `why-your-board-doesnt-believe-your-pipeline-number.md`. Don't add
+  dates.
 - Markdown is GitHub-flavored, and Typographer turns straight quotes into curly
   quotes, so type plain `"` and `'`. Raw HTML is stripped, so use only Markdown.
 

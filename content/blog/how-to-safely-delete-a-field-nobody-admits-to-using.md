@@ -58,7 +58,7 @@ Then delete the field. Salesforce keeps deleted fields recoverable for a short t
 
 A one-time cleanup helps. A regular one keeps the org healthy. Set a quarterly review: pick one object, look for unused fields, and run them through this process.
 
-Over time, this changes the culture. People learn that fields can be removed, so they're more careful about adding them. I've written more on that in [the real cost of "just one more field"](/blog/cost-of-one-more-field).
+Over time, this changes the culture. People learn that fields can be removed, so they're more careful about adding them. I've written more on that in [the real cost of "just one more field"](/blog/the-real-cost-of-just-one-more-field).
 
 ## When to slow down
 

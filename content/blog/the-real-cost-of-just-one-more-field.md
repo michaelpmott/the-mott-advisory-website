@@ -49,6 +49,6 @@ Put the business reason in the field's description. One sentence is enough, and 
 
 ## Paying down the balance
 
-If you already have hundreds of fields, start with the cheapest wins: fields with no data, fields not on any layout, and fields nobody has updated in a year. I've written about [how to safely delete a field nobody admits to using](/blog/delete-unused-fields).
+If you already have hundreds of fields, start with the cheapest wins: fields with no data, fields not on any layout, and fields nobody has updated in a year. I've written about [how to safely delete a field nobody admits to using](/blog/how-to-safely-delete-a-field-nobody-admits-to-using).
 
 The habit matters more than the cleanup. An org where every field has a reason and an owner stays fast. An org where fields are free keeps getting slower, two minutes at a time.

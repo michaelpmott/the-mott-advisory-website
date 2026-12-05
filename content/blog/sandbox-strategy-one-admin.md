@@ -1,6 +1,7 @@
 ---
 title: Sandbox strategy for teams with only one admin
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: You don't need an enterprise release pipeline to test safely. Here's a simple sandbox setup that works for a one- or two-person Salesforce team.
 draft: true
 ---

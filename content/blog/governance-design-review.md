@@ -1,6 +1,7 @@
 ---
 title: "Governance without bureaucracy: a design review in 15 minutes"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: You don't need a committee to keep your Salesforce org healthy. A short, regular design review catches most problems before they're built.
 draft: false
 ---

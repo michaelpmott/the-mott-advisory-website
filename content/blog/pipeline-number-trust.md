@@ -1,6 +1,7 @@
 ---
 title: Why your board doesn't believe your pipeline number
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: When leadership quietly rebuilds the forecast in a spreadsheet, the problem usually isn't the reps. It's how the org was built.
 draft: true
 ---

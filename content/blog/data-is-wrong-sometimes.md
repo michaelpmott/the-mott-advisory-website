@@ -1,6 +1,7 @@
 ---
 title: Why "the data is wrong sometimes" is almost always an automation problem
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Intermittent data problems feel random. They usually aren't. Here's how to trace them back to the automation that causes them.
 draft: true
 ---

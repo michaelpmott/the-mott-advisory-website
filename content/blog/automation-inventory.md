@@ -1,6 +1,7 @@
 ---
 title: "The automation inventory: you can't fix what you can't see"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Before you clean up, migrate, or add anything new, build a simple list of what runs when a record is saved. Here's how.
 draft: false
 ---

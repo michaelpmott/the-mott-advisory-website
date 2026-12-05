@@ -1,6 +1,7 @@
 ---
 title: Integrations are where data quality goes to die
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Most mid-market orgs have at least one integration everyone is afraid to touch. Here's how to make it something you can rely on.
 draft: true
 ---

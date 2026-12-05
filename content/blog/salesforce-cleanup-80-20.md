@@ -1,6 +1,7 @@
 ---
 title: "The 80/20 of Salesforce cleanup: where to start when everything is a mess"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: You can't fix everything at once. Here's how to pick the small set of cleanup work that makes the biggest difference.
 draft: true
 ---

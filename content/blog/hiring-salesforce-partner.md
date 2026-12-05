@@ -1,6 +1,7 @@
 ---
 title: Questions to ask before hiring a Salesforce partner for a big project
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Big Salesforce projects succeed or fail on decisions made before the contract is signed. Here's what to ask any implementation partner.
 draft: true
 ---

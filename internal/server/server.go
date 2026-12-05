@@ -67,6 +67,8 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Get("/blog", s.handleBlogIndex)
 	r.Get("/blog/{slug}", s.handleBlogPost)
 	r.Get("/healthz", handleHealth)
+	r.Get("/robots.txt", s.handleRobots)
+	r.Get("/sitemap.xml", s.handleSitemap)
 	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.FS(mustSub(web.StaticFS, "static")))))
 	r.NotFound(s.handleNotFound)
 

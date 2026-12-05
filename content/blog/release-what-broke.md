@@ -1,6 +1,7 @@
 ---
 title: Every release shouldn't come with "what broke this time?"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: A lightweight release process for Salesforce teams that don't have a DevOps budget, but are tired of surprises after every deployment.
 draft: true
 ---

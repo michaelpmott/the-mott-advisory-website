@@ -1,6 +1,7 @@
 ---
 title: The real cost of "just one more field"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Every field looks free when it's added. The cost shows up later, in slower changes, riskier releases, and longer onboarding.
 draft: false
 ---

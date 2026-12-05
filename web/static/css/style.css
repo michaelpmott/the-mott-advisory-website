@@ -192,14 +192,15 @@ a { color: var(--accent); }
 
 /* Blog */
 .narrow { max-width: 760px; }
-.page-header { padding: 4rem 0 2rem; border-bottom: 1px solid var(--line); }
-.page-header time { color: var(--muted); font-size: 0.95rem; }
+.page-header { padding: 4rem 0 1.5rem; border-bottom: 1px solid var(--line); }
 .page-header .eyebrow a { color: inherit; text-decoration: none; }
-.blog-list { padding: 3rem 0 5rem; }
-.post-summary { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+.page-header h1 { font-size: clamp(1.75rem, 3.5vw, 2.6rem); max-width: 26ch; }
+.page-header h1:last-child { margin-bottom: 0; }
+.blog-list { padding: 1.75rem 0 5rem; }
+.post-summary { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .post-summary:first-child { padding-top: 0; }
-.post-summary time { color: var(--muted); font-size: 0.85rem; }
-.post-summary h2 { font-size: 1.5rem; margin: 0.25rem 0 0.5rem; }
+.post-summary h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+.post-summary .draft-badge { margin-bottom: 0.4rem; }
 .post-summary h2 a { color: var(--navy); text-decoration: none; }
 .post-summary h2 a:hover { color: var(--accent); }
 .post-summary p { color: var(--muted); margin: 0; }
@@ -208,6 +209,8 @@ a { color: var(--accent); }
 .prose { padding-top: 2.5rem; padding-bottom: 4rem; font-size: 1.075rem; }
 .prose h2 { font-size: 1.7rem; margin-top: 2.5rem; }
 .prose h3 { margin-top: 2rem; }
+.post .prose { padding-top: 1.75rem; }
+.prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose table { margin: 0 0 1.25rem; }
 .prose li { margin-bottom: 0.4rem; }
 .prose img { max-width: 100%; height: auto; border-radius: var(--radius); }
@@ -220,6 +223,6 @@ a { color: var(--accent); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
 /* Draft posts, shown only in development (APP_ENV=development) */
-.draft-badge { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: #fdecc8; color: #7a4b00; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
+.draft-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; background: #fdecc8; color: #7a4b00; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
 .draft-banner { background: #fdecc8; color: #7a4b00; text-align: center; padding: 0.6rem 1rem; font-size: 0.9rem; font-weight: 500; }
 .draft-banner code { background: rgba(0,0,0,0.06); padding: 0.05rem 0.3rem; border-radius: 4px; }

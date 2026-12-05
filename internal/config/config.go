@@ -15,6 +15,9 @@ type Config struct {
 	Port         string
 	ContactEmail string
 	BookingURL   string
+	// SiteURL is the public origin, without a trailing slash, used for
+	// absolute URLs in sitemap.xml and robots.txt.
+	SiteURL string
 	// Env is "development" or "production". Development shows draft blog
 	// posts, labeled as drafts, so they can be reviewed before publishing.
 	Env string
@@ -36,6 +39,7 @@ func Load() (Config, error) {
 		Port:         getenv("PORT", "8080"),
 		ContactEmail: getenv("CONTACT_EMAIL", "hello@example.com"),
 		BookingURL:   getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
+		SiteURL:      strings.TrimRight(getenv("SITE_URL", "https://themottadvisory.com"), "/"),
 		Env:          getenv("APP_ENV", "production"),
 	}, nil
 }

@@ -1,6 +1,7 @@
 ---
 title: How to safely delete a field nobody admits to using
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: A practical, low-risk playbook for retiring Salesforce fields without breaking reports, automation, or integrations.
 draft: false
 ---

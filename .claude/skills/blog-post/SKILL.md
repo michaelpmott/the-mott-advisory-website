@@ -59,7 +59,8 @@ Match `content/blog/first-post.md`. Read it before you write.
 ```markdown
 ---
 title: Sentence-case title, specific and benefit- or tension-driven
-date: YYYY-MM-DD
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
 description: One or two sentences (under ~160 characters) for the blog index and meta tags.
 draft: true
 ---
@@ -67,8 +68,12 @@ draft: true
 Opening paragraph that names the problem...
 ```
 
-- `title` and `date` are required. The site won't start without them.
-  Use today's date unless the user gives one.
+- `title`, `created` and `updated` are required. The site won't start without
+  them. For a new post, set both dates to today unless the user gives one.
+- When you edit an existing post in a way readers should know about, set
+  `updated` to today and leave `created` alone. `updated` can't be before
+  `created`. Posts are evergreen, so the site never shows either date to
+  readers. They set the blog's order and the sitemap's last-modified date.
 - If the title or description contains a colon, wrap the value in double quotes.
 - Set `draft: true` so the user can review the post. Drafts show in
   development (`APP_ENV=development`), labeled as drafts, and are hidden in

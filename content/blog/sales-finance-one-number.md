@@ -1,6 +1,7 @@
 ---
 title: Sales and finance should agree on one number. Here's why they don't.
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: When sales and finance report different bookings, the problem is usually definitions, timing, and system design, not anyone's math.
 draft: true
 ---

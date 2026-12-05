@@ -1,6 +1,7 @@
 ---
 title: One object, one trigger, one Flow?
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: How to structure Salesforce automation so that saving a record stays predictable, even as the business keeps asking for more.
 draft: false
 ---

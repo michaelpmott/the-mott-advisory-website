@@ -1,6 +1,7 @@
 ---
 title: What to expect in the first 90 days of an architecture review
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: A plain walkthrough of what happens in a Salesforce architecture review, what you'll get at the end, and what your team needs to put in.
 draft: true
 ---

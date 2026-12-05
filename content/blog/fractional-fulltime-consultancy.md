@@ -1,6 +1,7 @@
 ---
 title: "Fractional, full-time, or consultancy: choosing Salesforce leadership at your stage"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: An honest comparison of the three main ways mid-market companies get senior Salesforce expertise, and how to choose between them.
 draft: true
 ---

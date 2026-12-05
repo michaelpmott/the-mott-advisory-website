@@ -1,6 +1,7 @@
 ---
 title: "What a healthy Salesforce org looks like: a one-page scorecard"
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Ten questions any business leader can answer, no technical background required, to see whether your Salesforce org is healthy or drifting.
 draft: true
 ---

@@ -1,6 +1,7 @@
 ---
 title: Page layouts are a symptom
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: When an object has a dozen page layouts, the real problem usually isn't the layouts. It's how the company makes decisions about Salesforce.
 draft: true
 ---

@@ -1,6 +1,7 @@
 ---
 title: Salesforce isn't slow. Your org is.
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Before you budget for a CRM migration, find out which problems belong to the platform and which ones you built yourself.
 draft: true
 ---

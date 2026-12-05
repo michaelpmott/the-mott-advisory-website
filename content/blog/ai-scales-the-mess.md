@@ -1,6 +1,7 @@
 ---
 title: Agentforce and AI won't fix a messy org. They'll scale the mess.
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: AI in Salesforce is only as good as the data and processes underneath it. Here's how to get your org ready before you switch it on.
 draft: true
 ---

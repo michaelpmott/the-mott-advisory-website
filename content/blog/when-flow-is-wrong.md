@@ -1,6 +1,7 @@
 ---
 title: When Flow is the wrong answer
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Flow is powerful, but it isn't always the right tool. Sometimes code is better. Sometimes the best automation is no automation at all.
 draft: true
 ---

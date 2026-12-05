@@ -1,6 +1,7 @@
 ---
 title: Validation rules are a contract, not a fence
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Validation rules work best when they express agreements about what good data means, not when they're used to block users at every turn.
 draft: true
 ---

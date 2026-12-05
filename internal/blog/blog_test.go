@@ -8,10 +8,10 @@ import (
 
 func TestLoad(t *testing.T) {
 	fsys := fstest.MapFS{
-		"older.md":    {Data: []byte("---\ntitle: Older\ndate: 2026-01-01\n---\n\nHello *world*\n")},
-		"newer.md":    {Data: []byte("---\ntitle: Newer\ndate: 2026-06-01\ndescription: Summary\n---\n\n## Heading\n\n<script>alert(1)</script>\n")},
-		"draft.md":    {Data: []byte("---\ntitle: Draft\ndate: 2026-07-01\ndraft: true\n---\n\nNot yet\n")},
-		"notdraft.md": {Data: []byte("---\ntitle: Not draft\ndate: 2026-02-01\ndraft: false\n---\n\nLive\n")},
+		"older.md":    {Data: []byte("---\ntitle: Older\ncreated: 2026-01-01\nupdated: 2026-09-15\n---\n\nHello *world*\n")},
+		"newer.md":    {Data: []byte("---\ntitle: Newer\ncreated: 2026-06-01\nupdated: 2026-06-01\ndescription: Summary\n---\n\n## Heading\n\n<script>alert(1)</script>\n")},
+		"draft.md":    {Data: []byte("---\ntitle: Draft\ncreated: 2026-07-01\nupdated: 2026-07-01\ndraft: true\n---\n\nNot yet\n")},
+		"notdraft.md": {Data: []byte("---\ntitle: Not draft\ncreated: 2026-02-01\nupdated: 2026-02-01\ndraft: false\n---\n\nLive\n")},
 	}
 
 	s, err := Load(fsys, false)
@@ -52,6 +52,9 @@ func TestLoad(t *testing.T) {
 	}
 
 	older, _ := s.Get("older")
+	if got := older.Created.Format(dateLayout) + " " + older.Updated.Format(dateLayout); got != "2026-01-01 2026-09-15" {
+		t.Errorf("older created/updated = %s", got)
+	}
 	if !strings.Contains(string(older.Body), "<em>world</em>") {
 		t.Errorf("body not rendered: %s", older.Body)
 	}
@@ -59,10 +62,12 @@ func TestLoad(t *testing.T) {
 
 func TestLoadRejectsBadFrontMatter(t *testing.T) {
 	cases := map[string]string{
-		"missing title":   "---\ndate: 2026-01-01\n---\nbody\n",
-		"missing date":    "---\ntitle: X\n---\nbody\n",
-		"bad date":        "---\ntitle: X\ndate: Jan 1\n---\nbody\n",
-		"bad draft":       "---\ntitle: X\ndate: 2026-01-01\ndraft: yes please\n---\nbody\n",
+		"missing title":   "---\ncreated: 2026-01-01\nupdated: 2026-01-01\n---\nbody\n",
+		"missing created": "---\ntitle: X\nupdated: 2026-01-01\n---\nbody\n",
+		"missing updated": "---\ntitle: X\ncreated: 2026-01-01\n---\nbody\n",
+		"updated first":   "---\ntitle: X\ncreated: 2026-02-01\nupdated: 2026-01-01\n---\nbody\n",
+		"bad date":        "---\ntitle: X\ncreated: Jan 1\nupdated: 2026-01-01\n---\nbody\n",
+		"bad draft":       "---\ntitle: X\ncreated: 2026-01-01\nupdated: 2026-01-01\ndraft: yes please\n---\nbody\n",
 		"no front matter": "just body\n",
 	}
 	for name, src := range cases {

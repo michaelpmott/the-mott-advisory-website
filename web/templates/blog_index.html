@@ -12,7 +12,7 @@
   <div class="container narrow">
     {{range .Posts}}
     <article class="post-summary">
-      <time datetime="{{.Date.Format "2006-01-02"}}">{{.Date.Format "January 2, 2006"}}</time>{{if .Draft}} <span class="draft-badge">Draft</span>{{end}}
+      {{if .Draft}}<span class="draft-badge">Draft</span>{{end}}
       <h2><a href="/blog/{{.Slug}}">{{.Title}}</a></h2>
       {{with .Description}}<p>{{.}}</p>{{end}}
     </article>

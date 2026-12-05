@@ -1,6 +1,7 @@
 ---
 title: Your org is a museum of past reorgs
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Every sales restructure leaves something behind in Salesforce. Over time, those leftovers make the org harder to use and harder to change.
 draft: true
 ---

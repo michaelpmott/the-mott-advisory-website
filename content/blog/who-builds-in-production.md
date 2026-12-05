@@ -1,6 +1,7 @@
 ---
 title: Who should be allowed to build in production?
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Too many system administrators is one of the most common and most overlooked risks in mid-market Salesforce orgs. Here's how to fix it.
 draft: true
 ---

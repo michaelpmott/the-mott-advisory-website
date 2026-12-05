@@ -1,6 +1,7 @@
 ---
 title: Your Salesforce admin isn't your architect (and that's not their fault)
-date: 2026-12-03
+created: 2026-12-03
+updated: 2026-12-03
 description: Admins keep the lights on. Architects design the house. Most mid-market orgs have one and assume they have both.
 draft: false
 ---

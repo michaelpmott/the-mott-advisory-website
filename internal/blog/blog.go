@@ -4,12 +4,15 @@
 //
 //	---
 //	title: My post
-//	date: 2026-12-03
+//	created: 2026-12-03
+//	updated: 2026-12-10
 //	description: One-line summary for the index and meta tags.
 //	draft: true
 //	---
 //
-// A post without draft is published.
+// created is when the post was first published and updated is when it last
+// changed in a way worth telling readers about. Both are required, and updated
+// can't be before created. A post without draft is published.
 //
 // The file name (minus .md) becomes the post's URL slug.
 package blog
@@ -36,12 +39,13 @@ type Post struct {
 	Slug        string
 	Title       string
 	Description string
-	Date        time.Time
+	Created     time.Time
+	Updated     time.Time
 	Body        template.HTML
 	Draft       bool
 }
 
-// Store holds the posts it was loaded with, newest first.
+// Store holds the posts it was loaded with, newest created first.
 type Store struct {
 	posts  []Post
 	bySlug map[string]Post
@@ -76,7 +80,7 @@ func Load(fsys fs.FS, includeDrafts bool) (*Store, error) {
 		s.bySlug[post.Slug] = post
 	}
 
-	sort.Slice(s.posts, func(i, j int) bool { return s.posts[i].Date.After(s.posts[j].Date) })
+	sort.Slice(s.posts, func(i, j int) bool { return s.posts[i].Created.After(s.posts[j].Created) })
 	return s, nil
 }
 
@@ -105,9 +109,14 @@ func parse(md goldmark.Markdown, fsys fs.FS, name string) (Post, error) {
 	if post.Title == "" {
 		return Post{}, fmt.Errorf("front matter needs a title")
 	}
-	post.Date, err = time.Parse(dateLayout, str(fm["date"]))
-	if err != nil {
-		return Post{}, fmt.Errorf("front matter needs a date as YYYY-MM-DD: %w", err)
+	if post.Created, err = parseDate(fm, "created"); err != nil {
+		return Post{}, err
+	}
+	if post.Updated, err = parseDate(fm, "updated"); err != nil {
+		return Post{}, err
+	}
+	if post.Updated.Before(post.Created) {
+		return Post{}, fmt.Errorf("updated %s is before created %s", post.Updated.Format(dateLayout), post.Created.Format(dateLayout))
 	}
 	if v, ok := fm["draft"]; ok {
 		if post.Draft, ok = v.(bool); !ok {
@@ -117,6 +126,14 @@ func parse(md goldmark.Markdown, fsys fs.FS, name string) (Post, error) {
 	return post, nil
 }
 
+func parseDate(fm map[string]any, key string) (time.Time, error) {
+	t, err := time.Parse(dateLayout, str(fm[key]))
+	if err != nil {
+		return time.Time{}, fmt.Errorf("front matter needs %s as YYYY-MM-DD: %w", key, err)
+	}
+	return t, nil
+}
+
 func str(v any) string {
 	if v == nil {
 		return ""
@@ -124,7 +141,7 @@ func str(v any) string {
 	return strings.TrimSpace(fmt.Sprint(v))
 }
 
-// All returns the loaded posts, newest first.
+// All returns the loaded posts, newest created first.
 func (s *Store) All() []Post { return s.posts }
 
 // Get returns the loaded post with the given slug.

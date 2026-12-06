@@ -24,6 +24,9 @@ func main() {
 		Addr:              ":" + cfg.Port,
 		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       120 * time.Second,
 	}
 	log.Printf("listening on http://localhost:%s", cfg.Port)
 	log.Fatal(srv.ListenAndServe())

@@ -57,6 +57,8 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Use(middleware.RequestID)
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
+	r.Use(securityHeaders(!cfg.Development()))
+	r.Use(middleware.GetHead)
 	r.Use(middleware.Compress(5))
 	if cfg.Development() {
 		log.Print("development mode: draft posts are visible and pages are marked noindex")
@@ -69,7 +71,7 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Get("/healthz", handleHealth)
 	r.Get("/robots.txt", s.handleRobots)
 	r.Get("/sitemap.xml", s.handleSitemap)
-	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.FS(mustSub(web.StaticFS, "static")))))
+	r.Handle("/static/*", http.StripPrefix("/static/", noDirListing(http.FileServer(http.FS(mustSub(web.StaticFS, "static"))))))
 	r.NotFound(s.handleNotFound)
 
 	return r, nil
@@ -101,20 +103,22 @@ func mustSub(fsys fs.FS, dir string) fs.FS {
 	return sub
 }
 
-func (s *Server) site() content.Site {
+func (s *Server) site(r *http.Request) content.Site {
 	var gtmID string
 	if !s.cfg.Development() {
 		gtmID = s.cfg.GTMID
 	}
-	return content.NewSite(s.cfg.BookingURL, gtmID)
+	site := content.NewSite(s.cfg.BookingURL, gtmID)
+	site.CSPNonce = cspNonce(r)
+	return site
 }
 
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusOK, "index.html", content.Home(s.site(), s.cfg.ContactEmail))
+	s.render(w, http.StatusOK, "index.html", content.Home(s.site(r), s.cfg.ContactEmail))
 }
 
 func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusOK, "blog_index.html", blogIndexData{Site: s.site(), Posts: s.blog.All()})
+	s.render(w, http.StatusOK, "blog_index.html", blogIndexData{Site: s.site(r), Posts: s.blog.All()})
 }
 
 func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
@@ -123,11 +127,11 @@ func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
 		s.handleNotFound(w, r)
 		return
 	}
-	s.render(w, http.StatusOK, "blog_post.html", blogPostData{Site: s.site(), Post: post})
+	s.render(w, http.StatusOK, "blog_post.html", blogPostData{Site: s.site(r), Post: post})
 }
 
 func (s *Server) handleNotFound(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusNotFound, "not_found.html", s.site())
+	s.render(w, http.StatusNotFound, "not_found.html", s.site(r))
 }
 
 // noIndex keeps search engines away from a development site showing drafts.

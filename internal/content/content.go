@@ -24,6 +24,9 @@ type Site struct {
 	// GTMID is the Google Tag Manager container ID. Empty means the page
 	// loads no analytics.
 	GTMID string
+	// CSPNonce is this response's Content-Security-Policy nonce, required on
+	// any inline <script>.
+	CSPNonce string
 }
 
 // NewSite returns the shared layout data.

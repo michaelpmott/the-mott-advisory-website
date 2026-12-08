@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: How to structure Salesforce automation so that saving a record stays predictable, even as the business keeps asking for more.
 draft: false
+topic: automation
 ---
 
 Ask a room of Salesforce architects how many Flows an object should have, and you'll start an argument. Some say one. Some say as many as you need. Most say "it depends."

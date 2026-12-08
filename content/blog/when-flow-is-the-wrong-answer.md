@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Flow is powerful, but it isn't always the right tool. Sometimes code is better. Sometimes the best automation is no automation at all.
 draft: true
+topic: automation
 ---
 
 Salesforce Flow has become the default answer to almost every request. Need a field updated? Flow. Need a record created? Flow. Need data sent somewhere? Flow.
@@ -59,4 +60,4 @@ That last point matters. The best tool is often the one your team can actually m
 
 Asking these takes five minutes. Rebuilding the wrong solution takes much longer.
 
-These are the kinds of decisions an architect should weigh in on before work starts. A short design review up front prevents a lot of expensive rework later.
+These are the kinds of decisions an architect should weigh in on before work starts. A [short design review](/blog/governance-without-bureaucracy) up front prevents a lot of expensive rework later.

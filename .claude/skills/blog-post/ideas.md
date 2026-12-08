@@ -31,7 +31,7 @@ of the right section.
 
 ## Releases and governance
 19. Every release shouldn't come with "what broke this time?" A lightweight release process without a DevOps budget. (done: every-release-shouldnt-come-with-what-broke-this-time)
-20. Governance without bureaucracy: a 15-minute design review (a follow-up to the five-questions post). (done: governance-without-bureaucracy)
+20. Governance without bureaucracy: a 15-minute design review. (done: governance-without-bureaucracy)
 21. Sandbox strategy for teams with only one admin. (done: sandbox-strategy-for-teams-with-only-one-admin)
 22. Who should be allowed to build in production? Permission sets, admin sprawl, and accidental changes. (done: who-should-be-allowed-to-build-in-production)
 
@@ -40,3 +40,9 @@ of the right section.
 24. What to expect from a Salesforce architecture review (originally "the first 90 days"). (done: what-to-expect-from-an-architecture-review)
 25. Questions to ask before hiring a Salesforce partner for a big project. (done: questions-to-ask-before-hiring-a-salesforce-partner)
 26. Agentforce and AI won't fix a messy org. They'll scale the mess. (done: agentforce-and-ai-wont-fix-a-messy-org)
+
+## Org consolidation and new gaps
+27. Merging Salesforce orgs after an acquisition without stopping the sales team: what to decide first, what to merge last, and how to keep reps selling throughout. (The only service with no supporting post.)
+28. "Everyone can see everything": how sharing models drift, and how to tighten access without breaking the sales team.
+29. CPQ technical debt: why quoting gets slower and more fragile every year, and what to fix first.
+30. Report and dashboard sprawl: why nobody trusts the 400 reports in your org, and how to get down to the ones that matter.

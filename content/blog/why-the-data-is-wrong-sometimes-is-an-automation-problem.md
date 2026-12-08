@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Intermittent data problems feel random. They usually aren't. Here's how to trace them back to the automation that causes them.
 draft: true
+topic: automation
 ---
 
 "The data is wrong sometimes" might be the most frustrating bug report in Salesforce. It's vague, it's hard to reproduce, and it tends to get blamed on users.
@@ -20,7 +21,7 @@ Automation is consistent. Given the same inputs, it does the same thing every ti
 One Flow sets Region from the Account. An older Workflow Rule sets it from the owner's role. Which one wins depends on what triggered the save. The field looks right most of the time and wrong some of the time.
 
 **Order of execution isn't controlled.**
-When several Flows or triggers run on the same object without a defined order, the result can depend on which runs first. Changes in one release can quietly change that order.
+When several Flows or triggers run on the same object without a [defined order](/blog/one-object-one-trigger-one-flow), the result can depend on which runs first. Changes in one release can quietly change that order.
 
 **Automation only handles single records.**
 Logic that works when one rep edits one deal can fail, or behave differently, when 500 records are updated in a data load. Partial failures leave some records updated and others not.

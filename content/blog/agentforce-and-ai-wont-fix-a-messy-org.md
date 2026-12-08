@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: AI in Salesforce is only as good as the data and processes underneath it. Here's how to get your org ready before you switch it on.
 draft: true
+topic: buying
 ---
 
 Every leadership team I talk to is being asked some version of the same question: what's our AI plan?
@@ -31,7 +32,7 @@ To automate a task, you have to be able to describe it. If your sales stages mea
 You don't need a perfect org before using AI. But a few areas matter more than others.
 
 **1. Data quality on the objects AI will use.**
-Start with the records your first use case depends on. Fix duplicates, fill critical gaps, and make sure key fields have one clear meaning.
+Start with the records your first use case depends on. Fix [duplicates](/blog/duplicates-arent-a-data-problem-theyre-a-process-problem), fill critical gaps, and make sure key fields have one clear meaning.
 
 **2. Automation on those same objects.**
 Know exactly what runs when a record is saved. If you don't have an [automation inventory](/blog/the-automation-inventory), build one before an agent starts making updates.

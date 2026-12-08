@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: You don't need a committee to keep your Salesforce org healthy. A short, regular design review catches most problems before they're built.
 draft: false
+topic: governance
 ---
 
 When I mention governance to mid-market leaders, I can often see them picture a committee. Weekly meetings, approval forms, a slow queue where every request waits for sign-off.
@@ -54,7 +55,7 @@ Go ahead as designed, go ahead with changes, or step back and rethink. Name the 
 
 Keep it small: the person building the change, someone who understands the overall design of the org, and, for bigger changes, someone from the business team affected. Three people is often enough.
 
-If nobody on your team has the full picture of how the org fits together, that's the gap to fill first. A design review without that perspective becomes a status meeting.
+If nobody on your team has the full picture of how the org fits together, that's [the gap to fill first](/blog/your-salesforce-admin-isnt-your-architect). A design review without that perspective becomes a status meeting.
 
 ## Make it routine
 

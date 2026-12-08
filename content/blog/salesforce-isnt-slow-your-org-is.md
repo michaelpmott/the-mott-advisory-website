@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Before you budget for a CRM migration, find out which problems belong to the platform and which ones you built yourself.
 draft: true
+topic: leadership
 ---
 
 Sooner or later, a frustrated executive asks the question out loud: "Should we just move off Salesforce?"
@@ -32,10 +33,10 @@ None of those are platform problems. They're design problems, and they come with
 If one page or one object is the problem, that's a design issue in that area. Platform problems tend to show up everywhere at once.
 
 **2. What happens when a record is saved?**
-Ask your admin to list everything that runs when someone saves an Opportunity. If nobody can answer quickly, that's your first finding. Complex save behavior is the most common cause of slow saves and confusing errors.
+Ask your admin to list everything that runs when someone saves an Opportunity. If nobody can answer quickly, that's your first finding, and an [automation inventory](/blog/the-automation-inventory) is the fix. Complex save behavior is the most common cause of slow saves and confusing errors.
 
 **3. When was the last time something was removed?**
-Healthy orgs retire fields, automation, and layouts regularly. If your org only ever grows, the slowness is the accumulated weight of everything that was never cleaned up.
+Healthy orgs retire fields, automation, and layouts regularly. If your org only ever grows, the slowness is the accumulated weight of everything that was never [cleaned up](/blog/the-80-20-of-salesforce-cleanup).
 
 ## What a migration actually costs
 

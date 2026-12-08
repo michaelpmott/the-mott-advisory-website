@@ -63,6 +63,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 description: One or two sentences (under ~160 characters) for the blog index and meta tags.
 draft: true
+topic: automation
 ---
 
 Opening paragraph that names the problem...
@@ -72,9 +73,24 @@ Opening paragraph that names the problem...
   them. For a new post, set both dates to today unless the user gives one.
 - When you edit an existing post in a way readers should know about, set
   `updated` to today and leave `created` alone. `updated` can't be before
-  `created`. Posts are evergreen, so the site never shows either date to
-  readers. They set the blog's order and the sitemap's last-modified date.
+  `created`. The blog lists posts by `updated`, newest first, and shows
+  "Updated <date>" when it's later than `created`. Both dates also feed the
+  sitemap and search-engine metadata.
+- `topic` is required for new posts and must be one of: `leadership`,
+  `tech-debt`, `automation`, `data`, `governance`, `buying` (defined in
+  `internal/blog/topics.go`, matching the sections of `ideas.md`; org
+  consolidation posts use `data` until it gets its own topic). An unknown topic
+  stops the site from starting. The topic sets the call to action at the end
+  of the post.
+- `cta` is optional: a one-line heading that replaces the topic's
+  call-to-action heading when a post deserves a more specific hook.
+- A published post may only link to published posts. `go test ./...` fails
+  otherwise. Linking a draft to another draft is fine, but the linked post has
+  to be published first (or on the same day, if they link to each other).
 - If the title or description contains a colon, wrap the value in double quotes.
+- To publish when asked for "the next post", take the first unticked post in
+  `docs/publishing_schedule.md`: set `draft: false`, set `created` and
+  `updated` to today, run `go test ./...`, and tick it off in the schedule.
 - Set `draft: true` so the user can review the post. Drafts show in
   development (`APP_ENV=development`), labeled as drafts, and are hidden in
   production. Set `draft: false` only when the user asks to publish.
@@ -94,7 +110,10 @@ Opening paragraph that names the problem...
    posts, so this catches front-matter errors.
 2. If you used an idea from `ideas.md`, mark it done there by adding
    `(done: <slug>)` to its line.
-3. Tell the user the file path, the title, the description, and the word count.
+3. Add the new draft to `docs/publishing_schedule.md`: in the first open slot,
+   or later than any draft it links to. If it links to drafts, add its rule
+   under "If you reorder".
+4. Tell the user the file path, the title, the description, and the word count.
    Remind them it's a draft. They can review it with
    `APP_ENV=development go run ./cmd/server` at `/blog/<slug>`, then set
    `draft: false` to publish it.

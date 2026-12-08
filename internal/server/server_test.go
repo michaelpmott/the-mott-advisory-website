@@ -63,3 +63,36 @@ func TestDraftsOnlyInDevelopment(t *testing.T) {
 		t.Error("preview site should send noindex")
 	}
 }
+
+func TestBlogTopicFilter(t *testing.T) {
+	h, err := New(config.Config{Env: "production"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	get := func(path string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+		return rec
+	}
+
+	rec := get("/blog?topic=automation")
+	body := rec.Body.String()
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d", rec.Code)
+	}
+	if !strings.Contains(body, "/blog/the-automation-inventory") || strings.Contains(body, `href="/blog/governance-without-bureaucracy"`) {
+		t.Error("automation filter should list only automation posts")
+	}
+	if !strings.Contains(body, "<title>Blog: Flow and automation | The Mott Advisory</title>") {
+		t.Error("filtered title missing")
+	}
+
+	if rec := get("/blog?topic=nope"); rec.Code != http.StatusNotFound {
+		t.Errorf("unknown topic: status %d, want 404", rec.Code)
+	}
+
+	post := get("/blog/the-automation-inventory").Body.String()
+	if !strings.Contains(post, "Not sure what your automation is doing?") || !strings.Contains(post, `href="/blog?topic=automation"`) {
+		t.Error("post should show its topic and topic call to action")
+	}
+}

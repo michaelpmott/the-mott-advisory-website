@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: You can't fix everything at once. Here's how to pick the small set of cleanup work that makes the biggest difference.
 draft: true
+topic: tech-debt
 ---
 
 When an org has been neglected for a few years, the problems are everywhere: hundreds of unused fields, overlapping automation, duplicate records, reports nobody trusts, permissions nobody understands.
@@ -16,7 +17,7 @@ A better approach is to find the small portion of work that removes most of the 
 
 The goal of cleanup isn't a tidy org. It's an org that's easier to use and safer to change. So start by asking where the pain actually is:
 
-- **What do users complain about most?** Slow pages, confusing layouts, errors on save, duplicate records.
+- **What do users complain about most?** [Slow pages](/blog/salesforce-isnt-slow-your-org-is), confusing layouts, errors on save, duplicate records.
 - **What slows your admin down most?** Usually tangled automation or not knowing what depends on what.
 - **What do leaders distrust?** Usually pipeline, forecast, and revenue reporting.
 
@@ -27,7 +28,7 @@ Write down the top five answers. That's your cleanup scope. Everything else wait
 In most mid-market orgs, the biggest wins come from a short list.
 
 **1. Automation on your core objects.**
-Opportunity, Account, Lead, and Contact usually carry the most automation. Consolidating overlapping Flows and triggers here reduces errors, speeds up saves, and makes every later change safer.
+Opportunity, Account, Lead, and Contact usually carry the most automation. [Consolidating overlapping Flows and triggers](/blog/one-object-one-trigger-one-flow) here reduces errors, speeds up saves, and makes every later change safer.
 
 **2. The Opportunity page.**
 It's the page your sales team lives on. Removing unused fields, splitting cluttered layouts into clear sections, and cutting heavy components has an immediate, visible effect.

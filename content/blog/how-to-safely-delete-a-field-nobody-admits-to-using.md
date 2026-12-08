@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: A practical, low-risk playbook for retiring Salesforce fields without breaking reports, automation, or integrations.
 draft: false
+topic: tech-debt
 ---
 
 Every Salesforce org has them: fields that look unused, but nobody is confident enough to delete. So they stay. Year after year, they pile up, and every layout, report, and change gets a little harder.
@@ -23,7 +24,7 @@ Make a list. Don't delete anything yet.
 
 ## Step 2: Check what depends on it
 
-For each candidate, use Salesforce's "Where is this used?" button on the field's setup page. It shows many references, including layouts, Flows, Apex, and validation rules. It doesn't catch everything, so also check:
+For each candidate, use Salesforce's "Where is this used?" button on the field's setup page. It shows many references, including layouts, Flows, Apex, and validation rules. If you keep an [automation inventory](/blog/the-automation-inventory), check it too. Neither catches everything, so also check:
 
 - **Reports and dashboards** that filter or group on the field.
 - **Integrations.** Ask the owners of your middleware, marketing automation, ERP, and data warehouse whether they read or write the field.

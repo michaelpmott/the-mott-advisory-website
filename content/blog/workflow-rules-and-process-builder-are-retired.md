@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Legacy automation is out of support, but most orgs still depend on it. Here's a migration plan that doesn't break the processes revenue relies on.
 draft: true
+topic: automation
 ---
 
 Salesforce ended support for Workflow Rules and Process Builder at the end of 2025. In many orgs, they're still running. They still fire when records are saved, and they still update fields, send emails, and kick off other automation.
@@ -29,7 +30,7 @@ List every active Workflow Rule and Process Builder process, by object. For each
 In most orgs, a real share of legacy automation is no longer doing anything useful: sending emails nobody reads, updating fields nobody uses, supporting processes that changed years ago. Turn those off rather than migrating them.
 
 **3. Group by object, not by rule.**
-Plan the migration one object at a time. For each object, design the target state: how many Flows, what each one handles, and in what order they run. Often several old rules collapse into a single, well-organized record-triggered Flow.
+Plan the migration one object at a time. For each object, [design the target state](/blog/one-object-one-trigger-one-flow): how many Flows, what each one handles, and in what order they run. Often several old rules collapse into a single, well-organized record-triggered Flow.
 
 **4. Start with low-risk objects.**
 Get the team comfortable on objects with simple automation and fewer users. Leave Opportunity, Quote, and anything finance depends on until the approach is proven.

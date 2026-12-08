@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Validation rules work best when they express agreements about what good data means, not when they're used to block users at every turn.
 draft: true
+topic: data
 ---
 
 Validation rules are one of the simplest tools in Salesforce. They check data when a record is saved, and if something doesn't meet the rule, the save is blocked with an error message.
@@ -37,7 +38,7 @@ That shift changes how rules get designed.
 
 **Rules have documented owners and reasons.** Every rule should have a description that explains why it exists and who asked for it.
 
-**Rules account for automation.** Integrations, data loads, and automation often need to save records that wouldn't pass a rule designed for users. Decide deliberately how to handle that, typically with a carefully scoped bypass, rather than letting them fail at random.
+**Rules account for automation.** [Integrations](/blog/integrations-are-where-data-quality-goes-to-die), data loads, and automation often need to save records that wouldn't pass a rule designed for users. Decide deliberately how to handle that, typically with a carefully scoped bypass, rather than letting them fail at random.
 
 ## A quick audit
 

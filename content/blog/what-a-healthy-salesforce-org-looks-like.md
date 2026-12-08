@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Ten questions any business leader can answer, no technical background required, to see whether your Salesforce org is healthy or drifting.
 draft: true
+topic: leadership
 ---
 
 You don't need to know how a Flow works to tell whether your Salesforce org is healthy. You need to know what to ask.
@@ -45,7 +46,7 @@ And is it actually used?
 ### Ownership and knowledge
 
 **7. Can someone explain what happens when an Opportunity is saved?**
-If nobody can list the automation that runs, nobody can safely change it.
+If nobody can [list the automation that runs](/blog/the-automation-inventory), nobody can safely change it.
 
 **8. Does each major automation and integration have a named owner?**
 A name, not a team.
@@ -76,4 +77,4 @@ That's why I'd treat a low score as a reason to look closer, not a reason to sta
 
 The most useful thing about a scorecard is running it twice. Score yourself now, make a few focused changes, and score again in six months. Movement in the right direction matters more than the number itself.
 
-If your score lands in the bottom two bands and you're not sure where to start, a structured architecture review will turn these ten questions into a prioritized plan.
+If your score lands in the bottom two bands and you're not sure where to start, a [structured architecture review](/blog/what-to-expect-from-an-architecture-review) will turn these ten questions into a prioritized plan.

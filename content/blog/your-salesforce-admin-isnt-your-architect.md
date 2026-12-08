@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Admins keep the lights on. Architects design the house. Most mid-market orgs have one and assume they have both.
 draft: false
+topic: leadership
 ---
 
 Most mid-market companies have a Salesforce admin, and most of those admins are working hard. They handle user requests, fix broken reports, build the Flow sales ops needed yesterday, and get through a queue that never gets shorter.
@@ -55,7 +56,7 @@ If those sound familiar, hiring another admin will help clear the queue, but the
 
 ## Giving your admin a partner
 
-The best setup I've seen in mid-market companies isn't replacing the admin. It's giving them a partner: someone who sets the standards, reviews designs before work starts, and takes on the hard conversations about trade-offs.
+The best setup I've seen in mid-market companies isn't replacing the admin. It's giving them a partner: someone who sets the standards, [reviews designs before work starts](/blog/governance-without-bureaucracy), and takes on the hard conversations about trade-offs.
 
 That doesn't have to be a full-time hire. A fractional architect can provide that direction for a few days a month, while your admin keeps doing the work they're good at, now with a clear plan behind it.
 

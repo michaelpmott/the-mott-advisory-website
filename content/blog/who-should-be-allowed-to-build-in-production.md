@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Too many system administrators is one of the most common and most overlooked risks in mid-market Salesforce orgs. Here's how to fix it.
 draft: true
+topic: governance
 ---
 
 Here's a quick exercise: count how many people in your Salesforce org have the System Administrator profile.

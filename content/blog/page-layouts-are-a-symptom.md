@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: When an object has a dozen page layouts, the real problem usually isn't the layouts. It's how the company makes decisions about Salesforce.
 draft: true
+topic: tech-debt
 ---
 
 I sometimes open an org and find 14 page layouts on Opportunity. One for each region, one for partners, one for renewals, one called "Sales Layout NEW," and one called "DO NOT USE."
@@ -24,7 +25,7 @@ But layouts rarely multiply on their own. They multiply because of how decisions
 
 ## The hidden cost
 
-Multiple layouts make every change multiply. Adding a field means adding it to 14 layouts, or forgetting a few and getting support tickets. Testing a change means checking 14 views. Training new reps means explaining which layout they'll see and why.
+Multiple layouts make every change multiply. [Adding a field](/blog/the-real-cost-of-just-one-more-field) means adding it to 14 layouts, or forgetting a few and getting support tickets. Testing a change means checking 14 views. Training new reps means explaining which layout they'll see and why.
 
 Worse, different layouts often lead to different data. If a required field appears on one layout but not another, reports will show gaps that look like rep behavior but are really design.
 

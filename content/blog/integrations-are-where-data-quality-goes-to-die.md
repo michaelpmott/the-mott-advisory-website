@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Most mid-market orgs have at least one integration everyone is afraid to touch. Here's how to make it something you can rely on.
 draft: true
+topic: data
 ---
 
 Almost every Salesforce org I review has one: an integration that everyone is a little afraid of.
@@ -16,7 +17,7 @@ Integrations are where a lot of data quality problems start, and where they're h
 
 **They write data at scale.** A user makes one mistake at a time. An integration can make the same mistake on ten thousand records overnight.
 
-**They often run with broad permissions.** Integration users frequently have admin-level access, so they can bypass validation rules and overwrite fields users can't touch.
+**They often run with broad permissions.** Integration users frequently have admin-level access, so they can bypass [validation rules](/blog/validation-rules-are-a-contract-not-a-fence) and overwrite fields users can't touch.
 
 **Failures are quiet.** If a sync fails, users rarely see an error. Records just stop updating, or update partially, and nobody notices until a report looks wrong.
 
@@ -27,7 +28,7 @@ Integrations are where a lot of data quality problems start, and where they're h
 ## Signs your integration needs attention
 
 - Users regularly see values change overnight and don't know why.
-- Duplicates appear after syncs.
+- [Duplicates](/blog/duplicates-arent-a-data-problem-theyre-a-process-problem) appear after syncs.
 - Someone checks the integration "every morning" by hand.
 - Nobody can say which system is the source of truth for a given field.
 - Errors land in an inbox nobody monitors.

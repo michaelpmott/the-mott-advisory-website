@@ -33,6 +33,10 @@ type Server struct {
 type blogIndexData struct {
 	content.Site
 	Posts []blog.Post
+	// Topics are the topics with published posts, offered as filters.
+	Topics []blog.Topic
+	// Active is the topic being filtered on. Its Slug is empty for all posts.
+	Active blog.Topic
 }
 
 type blogPostData struct {
@@ -137,7 +141,17 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusOK, "blog_index.html", blogIndexData{Site: s.site(r), Posts: s.blog.All()})
+	data := blogIndexData{Site: s.site(r), Posts: s.blog.All(), Topics: s.blog.TopicsInUse()}
+	if slug := r.URL.Query().Get("topic"); slug != "" {
+		t, ok := blog.TopicBySlug(slug)
+		posts := s.blog.ByTopic(slug)
+		if !ok || len(posts) == 0 {
+			s.handleNotFound(w, r)
+			return
+		}
+		data.Active, data.Posts = t, posts
+	}
+	s.render(w, http.StatusOK, "blog_index.html", data)
 }
 
 func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {

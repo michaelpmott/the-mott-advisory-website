@@ -258,3 +258,9 @@ a { color: var(--accent); }
 .footer-icon svg { display: block; }
 .footer-links a { color: #c3d3e3; text-decoration: none; }
 .footer-links a:hover { color: #fff; }
+
+/* Topic filter on the blog index */
+.topic-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+.topic-filter a { font-size: 0.85rem; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); padding: 0.25rem 0.8rem; border-radius: 999px; text-decoration: none; }
+.topic-filter a:hover { color: var(--navy); border-color: var(--accent); }
+.topic-filter a.active { background: var(--navy); border-color: var(--navy); color: #fff; }

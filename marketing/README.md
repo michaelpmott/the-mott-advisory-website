@@ -4,6 +4,10 @@ This folder holds marketing content that isn't part of the website build.
 
 - `linkedin/`: LinkedIn post drafts, one Markdown file per post.
 
+Which blog post goes live each week is planned in
+`docs/publishing_schedule.md`. Each LinkedIn post promotes a blog post once it's
+live, so follow that schedule and write the LinkedIn post right after publishing.
+
 ## Writing LinkedIn posts with the `linkedin-post` skill
 
 The skill writes a short LinkedIn post, usually by turning one of the blog posts
@@ -49,7 +53,8 @@ sandbox strategy".
 
 ### Posting workflow
 
-1. Run the skill and review the draft.
+1. Publish the week's blog post from `docs/publishing_schedule.md` and deploy
+   it. Then run the skill with that post's slug and review the draft.
 2. If you like an alternative hook better, swap it in as the first line.
 3. Paste the post into LinkedIn. If you want, move the link to the first comment,
    because LinkedIn may show posts with links to fewer people.
@@ -59,7 +64,10 @@ sandbox strategy".
 
 ### Tips
 
-- Only use blog posts with `draft: false`, so the link works.
+- Only use blog posts with `draft: false`, so the link works. The skill only
+  suggests published posts, and the schedule says which one is next.
+- At two blog posts a week, that's up to two LinkedIn posts a week. If that's
+  too many, post one and hold the other for the following week.
 - To judge how a post did, look at impressions, profile views, and link clicks.
   The number of comments is the weakest signal.
 - To change the rules, such as length or tone, edit

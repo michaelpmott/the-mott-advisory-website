@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: A lightweight release process for Salesforce teams that don't have a DevOps budget, but are tired of surprises after every deployment.
 draft: true
+topic: governance
 ---
 
 In a lot of mid-market companies, Salesforce releases follow a familiar pattern. Changes are built, deployed on a Friday or a Tuesday night, and then everyone waits for the messages: a rep can't save a deal, a report is suddenly empty, an integration has stopped syncing.
@@ -31,7 +32,7 @@ Every change going out is written down: what it is, why it's needed, who request
 For any change to a field, Flow, or rule, check what else uses it. Salesforce's "Where is this used?" tool and your [automation inventory](/blog/the-automation-inventory) help here.
 
 **3. Test in a sandbox that resembles production.**
-Refresh sandboxes regularly. Test with realistic data, including records with missing values, old record types, and bulk updates.
+Refresh sandboxes regularly. Even a one-person team can [keep this simple](/blog/sandbox-strategy-for-teams-with-only-one-admin). Test with realistic data, including records with missing values, old record types, and bulk updates.
 
 **4. Test business scenarios, not just features.**
 Keep a short list of critical scenarios that get tested every release: create a lead and convert it, move a deal to Closed Won, create a quote, sync to the ERP. Ten scenarios tested every time catch most problems.

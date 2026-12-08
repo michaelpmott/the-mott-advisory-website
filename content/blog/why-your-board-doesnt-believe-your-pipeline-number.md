@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: When leadership quietly rebuilds the forecast in a spreadsheet, the problem usually isn't the reps. It's how the org was built.
 draft: true
+topic: leadership
 ---
 
 There's a moment in a lot of board meetings where someone asks how confident you are in the pipeline number, and everyone in the room knows the honest answer is "not very."
@@ -48,7 +49,7 @@ You don't need a full rebuild to start earning trust back. Start here:
 2. **Write down your stage exit criteria.** One sentence per stage. Put it in the stage's description so it shows up in Salesforce.
 3. **Name the official pipeline report.** Lock its definition and delete or rename the alternatives.
 4. **Add required fields at the Commit gate.** Keep it to two or three. More than that and reps will fill them with junk.
-5. **Check how opportunities get created.** If an integration, a renewal process, or a cloning habit creates duplicates, fix that at the source.
+5. **Check how opportunities get created.** If an integration, a renewal process, or a cloning habit creates duplicates, fix that [at the source](/blog/duplicates-arent-a-data-problem-theyre-a-process-problem).
 
 ## The number is a byproduct
 

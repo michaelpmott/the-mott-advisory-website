@@ -4,9 +4,10 @@ created: 2026-12-03
 updated: 2026-12-03
 description: An honest comparison of the three main ways mid-market companies get senior Salesforce expertise, and how to choose between them.
 draft: true
+topic: buying
 ---
 
-At some point, a growing company realizes it needs more than an admin. The org has gotten complex, big decisions are coming, and nobody has the experience or the mandate to guide the overall design.
+At some point, a growing company realizes it needs [more than an admin](/blog/your-salesforce-admin-isnt-your-architect). The org has gotten complex, big decisions are coming, and nobody has the experience or the mandate to guide the overall design.
 
 There are three common ways to get that senior expertise: hire a full-time architect, engage a consultancy, or bring in a fractional architect. Each has real strengths. Each fits a different situation.
 
@@ -68,7 +69,7 @@ Ask yourself:
 1. **Do we need direction or capacity?** If you know what to build and need hands, hire builders or a partner. If you're not sure what the right design is, you need architecture.
 2. **Is the need ongoing or one-time?** A single large project suits a consultancy. Ongoing oversight suits fractional or full-time.
 3. **How much architecture work is there, really?** If it's a few days a month, a full-time hire will spend most of their time on other work.
-4. **Who will hold partners accountable?** If you're about to engage a consultancy, having independent oversight on your side is valuable.
+4. **Who will hold partners accountable?** If you're about to engage a consultancy, having independent oversight on your side is valuable, and so is knowing [what to ask before you sign](/blog/questions-to-ask-before-hiring-a-salesforce-partner).
 
 Many companies combine these. A fractional architect sets the roadmap and reviews designs, an admin handles daily work, and a partner delivers the occasional large project.
 

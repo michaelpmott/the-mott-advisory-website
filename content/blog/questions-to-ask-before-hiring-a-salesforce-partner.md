@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Big Salesforce projects succeed or fail on decisions made before the contract is signed. Here's what to ask any implementation partner.
 draft: true
+topic: buying
 ---
 
 A CPQ rollout. A Service Cloud implementation. A large integration with your ERP. These are big investments, and most mid-market companies bring in an implementation partner to deliver them.

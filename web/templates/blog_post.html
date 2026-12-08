@@ -11,7 +11,7 @@
   {{if .Post.Draft}}<div class="draft-banner">Draft. This post only shows in development. Set <code>draft: false</code> to publish it.</div>{{end}}
   <header class="page-header">
     <div class="container narrow">
-      <p class="eyebrow"><a href="/blog">Blog</a></p>
+      <p class="eyebrow"><a href="/blog">Blog</a>{{with .Post.Topic.Slug}} · <a href="/blog?topic={{.}}">{{$.Post.Topic.Name}}</a>{{end}}</p>
       <h1>{{.Post.Title}}</h1>
       <p class="post-meta">
         <time datetime="{{iso .Post.Created}}">{{date .Post.Created}}</time>
@@ -41,8 +41,8 @@
 
 <section class="contact">
   <div class="container contact-inner">
-    <h2>Want to talk about your org?</h2>
-    <p>Book a short call and get an honest read on where the risks are.</p>
+    <h2>{{with .Post.CTAHeading}}{{.}}{{else}}Want to talk about your org?{{end}}</h2>
+    <p>{{with .Post.Topic.CTAText}}{{.}}{{else}}Book a short call and get an honest read on where the risks are.{{end}}</p>
     <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
   </div>
 </section>

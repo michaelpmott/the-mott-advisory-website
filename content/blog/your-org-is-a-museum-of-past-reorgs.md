@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Every sales restructure leaves something behind in Salesforce. Over time, those leftovers make the org harder to use and harder to change.
 draft: true
+topic: tech-debt
 ---
 
 If you want to know the history of a company's sales team, don't read the org chart. Open their Salesforce setup.
@@ -37,12 +38,12 @@ The next time your sales structure changes, add one step to the plan: **decide w
 1. **List what the old structure used.** Fields, picklist values, record types, roles, territories, queues, assignment rules, and reports.
 2. **Decide how to keep history.** Often a single "Legacy Segment" field or a snapshot report is enough. You rarely need the whole old structure to stay live.
 3. **Migrate records forward.** Move active records onto the new structure so the old one isn't needed for daily work.
-4. **Deactivate before deleting.** Hide old values and fields from users first. Wait a cycle. If nobody misses them, remove them.
+4. **Deactivate before deleting.** Hide old values and fields from users first. (Here's [the full process for fields](/blog/how-to-safely-delete-a-field-nobody-admits-to-using).) Wait a cycle. If nobody misses them, remove them.
 5. **Update the reports.** Find reports and dashboards that use old fields and either fix or retire them.
 
 ## Cleaning up past reorgs
 
-If your org already has several layers of history, start with the structure your users see every day: record types, page layouts, and picklist values on Opportunity and Account. Those cause the most confusion and are usually the safest to tidy up.
+If your org already has several layers of history, start with the structure your users see every day: record types, [page layouts](/blog/page-layouts-are-a-symptom), and picklist values on Opportunity and Account. Those cause the most confusion and are usually the safest to tidy up.
 
 Sharing and roles come later and need more care, because mistakes there affect who can see what. That's work to plan, not to rush.
 

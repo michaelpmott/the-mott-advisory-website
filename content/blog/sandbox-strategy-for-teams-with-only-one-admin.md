@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: You don't need an enterprise release pipeline to test safely. Here's a simple sandbox setup that works for a one- or two-person Salesforce team.
 draft: true
+topic: governance
 ---
 
 Most sandbox advice is written for large teams: separate environments for development, integration testing, user acceptance, staging, and training, with a release manager moving changes between them.
@@ -68,4 +69,4 @@ Everything else, including automation, validation rules, new fields used by auto
 
 A one-admin team with two sandboxes and a simple workflow will ship fewer surprises than a larger team that builds in production. It also protects the admin: when something goes wrong, there's a clear record of what was tested and approved.
 
-Safe releases aren't about team size. They're about habits, and these habits fit any team.
+[Safe releases](/blog/every-release-shouldnt-come-with-what-broke-this-time) aren't about team size. They're about habits, and these habits fit any team.

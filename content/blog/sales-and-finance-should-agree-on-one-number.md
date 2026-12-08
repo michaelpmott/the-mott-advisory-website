@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: When sales and finance report different bookings, the problem is usually definitions, timing, and system design, not anyone's math.
 draft: true
+topic: data
 ---
 
 At the end of every quarter, in a lot of companies, sales and finance sit down and argue about what was booked.

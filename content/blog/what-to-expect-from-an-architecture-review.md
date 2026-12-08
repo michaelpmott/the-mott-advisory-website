@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: A plain walkthrough of what happens in a Salesforce architecture review, what you'll get at the end, and what your team needs to put in.
 draft: true
+topic: buying
 ---
 
 "Architecture review" can sound vague, or expensive, or both. Leaders often aren't sure what actually happens, how much of their team's time it takes, or what they'll have at the end.
@@ -45,7 +46,7 @@ The findings get turned into something you can act on. This includes:
 - **A plain-language summary** for leadership: what's working, what's at risk, and what it's costing the business.
 - **A prioritized list of issues**, ranked by business impact and risk, not by technical interest.
 - **A roadmap**, typically broken into quick wins, foundation work, and longer-term improvements.
-- **Standards and guardrails** for future work, such as naming conventions, automation patterns, and a simple design review process.
+- **Standards and guardrails** for future work, such as naming conventions, automation patterns, and a simple [design review process](/blog/governance-without-bureaucracy).
 
 I walk through the findings with leadership and with the Salesforce team separately, because they need different levels of detail.
 

@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Before you clean up, migrate, or add anything new, build a simple list of what runs when a record is saved. Here's how.
 draft: false
+topic: automation
 ---
 
 If I could recommend one thing every Salesforce team should have, it wouldn't be a tool or a framework. It would be a list.
@@ -68,4 +69,4 @@ You don't need to cover every object on day one. Three well-documented objects a
 
 An inventory that's out of date is almost worse than none. Make updating it part of your release checklist: nothing goes to production without a line in the inventory. It takes two minutes per change and saves hours later.
 
-The inventory isn't the goal. It's what makes every other improvement possible. Once you can see your automation, you can start making it simpler.
+The inventory isn't the goal. It's what makes every other improvement possible. Once you can see your automation, you can start [making it simpler](/blog/one-object-one-trigger-one-flow).

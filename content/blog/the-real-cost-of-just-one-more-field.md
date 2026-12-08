@@ -4,6 +4,7 @@ created: 2026-12-03
 updated: 2026-12-03
 description: Every field looks free when it's added. The cost shows up later, in slower changes, riskier releases, and longer onboarding.
 draft: false
+topic: leadership
 ---
 
 Adding a field to Salesforce takes about two minutes. That's the problem.
@@ -37,7 +38,7 @@ The answers usually surprise people. Time spent on research and rework is the hi
 
 ## A better intake habit
 
-The goal isn't to stop adding fields. It's to add them on purpose. Before creating a new field, ask:
+The goal isn't to stop adding fields. It's to add them on purpose, with a [quick design review](/blog/governance-without-bureaucracy) for anything significant. Before creating a new field, ask:
 
 - **Does a field already hold this information?** Search first. Reusing a field beats creating a near-duplicate.
 - **Will someone report on it?** If nobody will filter, group, or analyze it, a note or an activity might be enough.

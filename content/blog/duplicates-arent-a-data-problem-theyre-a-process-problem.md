@@ -1,7 +1,7 @@
 ---
 title: Duplicates aren't a data problem. They're a process problem.
-created: 2026-12-03
-updated: 2026-12-03
+created: 2026-12-09
+updated: 2026-12-09
 description: Merging duplicate records feels productive, but they come right back unless you fix how they get created in the first place.
 draft: false
 ---

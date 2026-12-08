@@ -10,6 +10,8 @@
   --bg-soft: #f5f8fb;
   --radius: 12px;
   --max: 1120px;
+  /* Space above and below each home page section: 48px on phones, 72px wide. */
+  --section-y: clamp(3rem, 7vw, 4.5rem);
 }
 
 * { box-sizing: border-box; }
@@ -109,7 +111,7 @@ a { color: var(--accent); }
 .hero {
   background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy) 60%, #17406a 100%);
   color: #dbe6f1;
-  padding: 6rem 0 5rem;
+  padding: calc(var(--section-y) + 1rem) 0 var(--section-y);
 }
 .hero h1 { color: #fff; }
 .hero .eyebrow { color: #7cc4f2; }
@@ -117,7 +119,7 @@ a { color: var(--accent); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 
 /* Symptoms */
-.symptoms { padding: 5rem 0; border-bottom: 1px solid var(--line); }
+.symptoms { padding: var(--section-y) 0; border-bottom: 1px solid var(--line); }
 .symptoms-grid { display: grid; gap: 2.5rem; }
 @media (min-width: 860px) { .symptoms-grid { grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; } }
 .symptom-list { list-style: none; padding: 0; margin: 0; }
@@ -140,15 +142,17 @@ a { color: var(--accent); }
 }
 
 /* Benefits */
-.benefits { padding: 5rem 0; }
-.benefit-grid { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.benefits { padding: var(--section-y) 0; }
+/* Both sections are white, so their padding would stack into one big gap. */
+.symptoms + .benefits { padding-top: calc(var(--section-y) * 0.6); }
+.benefit-grid { display: grid; gap: 2rem; margin-top: 2rem; }
 @media (min-width: 860px) { .benefit-grid { grid-template-columns: repeat(3, 1fr); } }
 .benefit { border-left: 3px solid var(--accent); padding-left: 1.25rem; }
 .benefit p { color: var(--muted); margin: 0; }
 
 /* Services */
-.services { padding: 5rem 0; background: var(--bg-soft); }
-.card-grid { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.services { padding: var(--section-y) 0; background: var(--bg-soft); }
+.card-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
 @media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
 .card {
@@ -163,10 +167,10 @@ a { color: var(--accent); }
 .card p { color: var(--muted); margin: 0; }
 
 /* Approach */
-.approach { padding: 5rem 0; }
+.approach { padding: var(--section-y) 0; }
 .approach .section-intro { max-width: 60ch; margin-bottom: 0; }
 .section-intro { color: var(--muted); font-size: 1.1rem; max-width: 62ch; }
-.phases { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+.phases { display: grid; gap: 1.5rem; margin-top: 2rem; }
 @media (min-width: 800px) { .phases { grid-template-columns: 1fr 1fr; } }
 .phase {
   border: 1px solid var(--line);
@@ -182,7 +186,7 @@ a { color: var(--accent); }
 .phase li { margin-bottom: 0.6rem; }
 
 /* Contact */
-.contact { background: var(--navy); color: #c3d3e3; padding: 5rem 0; text-align: center; }
+.contact { background: var(--navy); color: #c3d3e3; padding: var(--section-y) 0; text-align: center; }
 .contact-inner { display: flex; flex-direction: column; align-items: center; }
 .contact h2 { color: #fff; }
 .contact p { max-width: 52ch; margin-bottom: 2rem; }
@@ -241,7 +245,7 @@ a { color: var(--accent); }
 .post-summary h3 a:hover, .recent-posts .card h3 a:hover { color: var(--accent); }
 
 /* Recent writing on the home page */
-.recent-posts { padding: 5rem 0; background: var(--bg-soft); }
+.recent-posts { padding: var(--section-y) 0; background: var(--bg-soft); }
 .recent-posts .card-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .more-link { margin: 2rem 0 0; font-weight: 500; }
 .more-link a { color: var(--accent); text-decoration: none; }

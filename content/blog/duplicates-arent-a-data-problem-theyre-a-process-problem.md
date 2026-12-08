@@ -3,7 +3,7 @@ title: Duplicates aren't a data problem. They're a process problem.
 created: 2026-12-03
 updated: 2026-12-03
 description: Merging duplicate records feels productive, but they come right back unless you fix how they get created in the first place.
-draft: true
+draft: false
 ---
 
 Most companies treat duplicate records like weeds. Every so often, someone runs a big merge project, the org looks cleaner for a while, and then the duplicates grow back.

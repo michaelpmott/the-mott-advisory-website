@@ -1,0 +1,66 @@
+# Marketing
+
+This folder holds marketing content that isn't part of the website build.
+
+- `linkedin/`: LinkedIn post drafts, one Markdown file per post.
+
+## Writing LinkedIn posts with the `linkedin-post` skill
+
+The skill writes a short LinkedIn post, usually by turning one of the blog posts
+in `content/blog/` into a post that links back to the site. The skill's rules
+are in `.claude/skills/linkedin-post/SKILL.md`.
+
+### Start it
+
+Run one of these in Claude Code from the repo root:
+
+| Command | What it does |
+| --- | --- |
+| `/linkedin-post` | Suggests 3 published blog posts that don't have a LinkedIn post yet, and asks you to pick one. |
+| `/linkedin-post <blog-slug>` | Writes a post from that blog post. Example: `/linkedin-post how-to-safely-delete-a-field-nobody-admits-to-using` |
+| `/linkedin-post <topic>` | Uses a blog post that covers the topic. If none does, it writes a post that doesn't link to the blog. |
+
+You can also ask in plain words, for example "write a LinkedIn post about
+sandbox strategy".
+
+### What you get
+
+- A file at `marketing/linkedin/<slug>.md` with:
+  - `source`: the blog slug, or `standalone`
+  - `created`: the date
+  - `status: draft`
+  - `hook_variants`: two alternative opening lines
+  - The post text, ready to paste
+- The same post in chat in a code block, ready to copy, with the word count and
+  a posting tip.
+
+### How the posts are written
+
+- An opening line (the hook) that is short enough to show before LinkedIn's
+  "see more" cutoff
+- A short example of what the problem costs the business
+- 3–5 numbered steps or a clear reframe
+- A one-line takeaway
+- A link to the full blog post
+- 120–220 words, plain text, no em dashes, and no hype words
+- Up to 3 hashtags and 1 emoji, or none
+- No asking readers to admit problems in their own org. Your buyers read
+  quietly, so the post should teach something even if nobody comments.
+
+### Posting workflow
+
+1. Run the skill and review the draft.
+2. If you like an alternative hook better, swap it in as the first line.
+3. Paste the post into LinkedIn. If you want, move the link to the first comment,
+   because LinkedIn may show posts with links to fewer people.
+4. Post on a weekday morning and reply to comments within the first hour.
+5. Change `status: draft` to `status: posted` in the file. The skill uses the
+   files in `marketing/linkedin/` to avoid reusing a blog post or hook.
+
+### Tips
+
+- Only use blog posts with `draft: false`, so the link works.
+- To judge how a post did, look at impressions, profile views, and link clicks.
+  The number of comments is the weakest signal.
+- To change the rules, such as length or tone, edit
+  `.claude/skills/linkedin-post/SKILL.md`.

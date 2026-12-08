@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -36,7 +37,10 @@ type blogIndexData struct {
 
 type blogPostData struct {
 	content.Site
-	Post blog.Post
+	Post    blog.Post
+	Related []blog.Post
+	// JSONLD is the post's schema.org BlogPosting, rendered as JSON.
+	JSONLD map[string]any
 }
 
 // New parses templates, loads blog posts, and returns the site's HTTP handler.
@@ -78,7 +82,11 @@ func New(cfg config.Config) (http.Handler, error) {
 }
 
 func parsePages() (map[string]*template.Template, error) {
-	funcs := template.FuncMap{"inc": func(i int) int { return i + 1 }}
+	funcs := template.FuncMap{
+		"inc":  func(i int) int { return i + 1 },
+		"date": func(t time.Time) string { return t.Format("January 2, 2006") },
+		"iso":  func(t time.Time) string { return t.Format(time.DateOnly) },
+	}
 	base, err := template.New("").Funcs(funcs).ParseFS(web.TemplateFS, "templates/layout.html")
 	if err != nil {
 		return nil, fmt.Errorf("parse layout: %w", err)
@@ -110,11 +118,22 @@ func (s *Server) site(r *http.Request) content.Site {
 	}
 	site := content.NewSite(s.cfg.BookingURL, gtmID)
 	site.CSPNonce = cspNonce(r)
+	site.SiteURL = s.cfg.SiteURL
+	site.CanonicalURL = s.cfg.SiteURL + r.URL.Path
+	site.ContactEmail = s.cfg.ContactEmail
+	site.LinkedInURL = s.cfg.LinkedInURL
 	return site
 }
 
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusOK, "index.html", content.Home(s.site(r), s.cfg.ContactEmail))
+	var recent []content.PostLink
+	for _, p := range s.blog.All() {
+		if len(recent) == 3 {
+			break
+		}
+		recent = append(recent, content.PostLink{Slug: p.Slug, Title: p.Title, Description: p.Description})
+	}
+	s.render(w, http.StatusOK, "index.html", content.Home(s.site(r), recent))
 }
 
 func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
@@ -127,11 +146,39 @@ func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
 		s.handleNotFound(w, r)
 		return
 	}
-	s.render(w, http.StatusOK, "blog_post.html", blogPostData{Site: s.site(r), Post: post})
+	site := s.site(r)
+	s.render(w, http.StatusOK, "blog_post.html", blogPostData{
+		Site:    site,
+		Post:    post,
+		Related: s.blog.Related(post.Slug, 3),
+		JSONLD:  postJSONLD(site, post),
+	})
 }
 
 func (s *Server) handleNotFound(w http.ResponseWriter, r *http.Request) {
-	s.render(w, http.StatusNotFound, "not_found.html", s.site(r))
+	site := s.site(r)
+	site.CanonicalURL = ""
+	s.render(w, http.StatusNotFound, "not_found.html", site)
+}
+
+// postJSONLD describes a post for search engines as a schema.org BlogPosting.
+func postJSONLD(site content.Site, post blog.Post) map[string]any {
+	org := map[string]any{"@type": "Organization", "name": site.BusinessName, "url": site.SiteURL + "/"}
+	ld := map[string]any{
+		"@context":         "https://schema.org",
+		"@type":            "BlogPosting",
+		"headline":         post.Title,
+		"datePublished":    post.Created.Format(time.DateOnly),
+		"dateModified":     post.Updated.Format(time.DateOnly),
+		"url":              site.CanonicalURL,
+		"mainEntityOfPage": site.CanonicalURL,
+		"author":           org,
+		"publisher":        org,
+	}
+	if post.Description != "" {
+		ld["description"] = post.Description
+	}
+	return ld
 }
 
 // noIndex keeps search engines away from a development site showing drafts.

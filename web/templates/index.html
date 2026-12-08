@@ -1,3 +1,4 @@
+{{define "title"}}Fractional Salesforce Architect for Mid-Market Companies | {{.BusinessName}}{{end}}
 {{define "content"}}
 <section class="hero">
   <div class="container">
@@ -58,7 +59,8 @@
 <section id="approach" class="approach">
   <div class="container">
     <p class="eyebrow">The engagement</p>
-    <h2>A clear plan first, then steady oversight.</h2>
+    <h2>Every org is different. The starting point isn’t.</h2>
+    <p class="section-intro">Scope, pace, and hours are shaped around your team, your timeline, and what the review finds. What stays the same is the order: understand the org first, then help keep it healthy.</p>
     <div class="phases">
       {{range .Phases}}
       <article class="phase">
@@ -75,6 +77,24 @@
     </div>
   </div>
 </section>
+
+{{with .RecentPosts}}
+<section class="recent-posts">
+  <div class="container">
+    <p class="eyebrow">Recent writing</p>
+    <h2>Practical notes on keeping Salesforce healthy.</h2>
+    <div class="card-grid">
+      {{range .}}
+      <article class="card">
+        <h3><a href="/blog/{{.Slug}}">{{.Title}}</a></h3>
+        {{with .Description}}<p>{{.}}</p>{{end}}
+      </article>
+      {{end}}
+    </div>
+    <p class="more-link"><a href="/blog">All posts &rarr;</a></p>
+  </div>
+</section>
+{{end}}
 
 <section id="contact" class="contact">
   <div class="container contact-inner">

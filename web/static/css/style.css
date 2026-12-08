@@ -164,7 +164,7 @@ a { color: var(--accent); }
 
 /* Approach */
 .approach { padding: 5rem 0; }
-.approach h2 { margin-bottom: 0; }
+.approach .section-intro { max-width: 60ch; margin-bottom: 0; }
 .section-intro { color: var(--muted); font-size: 1.1rem; max-width: 62ch; }
 .phases { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
 @media (min-width: 800px) { .phases { grid-template-columns: 1fr 1fr; } }
@@ -227,3 +227,30 @@ a { color: var(--accent); }
 .draft-badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; background: #fdecc8; color: #7a4b00; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: middle; }
 .draft-banner { background: #fdecc8; color: #7a4b00; text-align: center; padding: 0.6rem 1rem; font-size: 0.9rem; font-weight: 500; }
 .draft-banner code { background: rgba(0,0,0,0.06); padding: 0.05rem 0.3rem; border-radius: 4px; }
+
+/* Post dates and reading time */
+.post-meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.post-summary .post-meta { margin-bottom: 0.35rem; font-size: 0.85rem; }
+
+/* "Keep reading" after a post */
+.related { background: var(--bg-soft); padding: 3rem 0 3.5rem; }
+.related h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+.related .post-summary:last-child { border-bottom: 0; }
+.post-summary h3 { margin: 0 0 0.4rem; }
+.post-summary h3 a, .recent-posts .card h3 a { color: var(--navy); text-decoration: none; }
+.post-summary h3 a:hover, .recent-posts .card h3 a:hover { color: var(--accent); }
+
+/* Recent writing on the home page */
+.recent-posts { padding: 5rem 0; background: var(--bg-soft); }
+.recent-posts .card-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.more-link { margin: 2rem 0 0; font-weight: 500; }
+.more-link a { color: var(--accent); text-decoration: none; }
+.more-link a:hover { color: var(--accent-dark); }
+
+/* Footer contact links */
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.footer-links { display: flex; align-items: center; gap: 1.25rem; }
+.footer-icon { display: inline-flex; }
+.footer-icon svg { display: block; }
+.footer-links a { color: #c3d3e3; text-decoration: none; }
+.footer-links a:hover { color: #fff; }

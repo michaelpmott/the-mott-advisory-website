@@ -1,5 +1,5 @@
 ---
-title: What to expect in the first 90 days of an architecture review
+title: What to expect from a Salesforce architecture review
 created: 2026-12-03
 updated: 2026-12-03
 description: A plain walkthrough of what happens in a Salesforce architecture review, what you'll get at the end, and what your team needs to put in.
@@ -8,9 +8,9 @@ draft: true
 
 "Architecture review" can sound vague, or expensive, or both. Leaders often aren't sure what actually happens, how much of their team's time it takes, or what they'll have at the end.
 
-Here's how I approach the first 90 days with a new client. Other architects work differently, but this should give you a clear picture of what a good review involves.
+Here's how I usually approach a review with a new client. The pace depends on the size of the org, how much your team can take on, and what turns up along the way. For most mid-market companies it takes one to three months. Other architects work differently, but this should give you a clear picture of what a good review involves.
 
-## Weeks 1 to 2: Listening
+## First: Listening
 
 Before looking at configuration, I talk to people. Usually:
 
@@ -23,7 +23,7 @@ These conversations shape everything that follows. The technical review is aimed
 
 **Your team's time:** About an hour each for a handful of people.
 
-## Weeks 3 to 6: The technical review
+## Next: The technical review
 
 With read access to the org, I look at the areas that matter most for your business. Typically:
 
@@ -38,7 +38,7 @@ I don't change anything in production during the review. The goal is to understa
 
 **Your team's time:** Occasional questions for your admin, usually a few short calls a week.
 
-## Weeks 7 to 10: Findings and roadmap
+## Then: Findings and roadmap
 
 The findings get turned into something you can act on. This includes:
 
@@ -51,9 +51,9 @@ I walk through the findings with leadership and with the Salesforce team separat
 
 **Your team's time:** A couple of working sessions to review and agree on priorities.
 
-## Weeks 11 to 13: Starting the work
+## Finally: Starting the work
 
-The last part of the first 90 days is getting the first items moving. Usually that means a few quick wins that build confidence, and planning for the first piece of foundation work, such as automation cleanup on a core object or fixing a fragile integration.
+The last part of the review is getting the first items moving. Usually that means a few quick wins that build confidence, and planning for the first piece of foundation work, such as automation cleanup on a core object or fixing a fragile integration.
 
 From there, the work shifts to ongoing oversight: design reviews before work starts, help with prioritization, and someone accountable for the org's direction.
 

@@ -15,7 +15,9 @@ I specialize in untangling complex mid-market orgs:
 How we work together:
 Your admins, developers, or SI partners handle the hands-on build. I make sure they are building the right things in the right order.
 
-Phase 1: Assess & Plan (First 90 Days)
+Every org is different, so scope and pace are shaped around your team. The order stays the same:
+
+Phase 1: Assess & Plan (usually 1–3 months)
 • Audit your architecture, security model, and automation to surface critical risks
 • Deliver a prioritized cleanup roadmap your team can actually execute
 

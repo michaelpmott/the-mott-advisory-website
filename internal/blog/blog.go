@@ -23,6 +23,7 @@ import (
 	"html/template"
 	"io/fs"
 	"path"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -35,6 +36,12 @@ import (
 
 const dateLayout = "2006-01-02"
 
+// wordsPerMinute is a typical adult reading speed for non-fiction.
+const wordsPerMinute = 230
+
+// blogLink matches links from one post to another in rendered HTML.
+var blogLink = regexp.MustCompile(`href="/blog/([a-z0-9-]+)"`)
+
 type Post struct {
 	Slug        string
 	Title       string
@@ -43,9 +50,13 @@ type Post struct {
 	Updated     time.Time
 	Body        template.HTML
 	Draft       bool
+	// ReadingMinutes is the estimated time to read the post, at least 1.
+	ReadingMinutes int
+	// Links are the slugs of other posts this post links to.
+	Links []string
 }
 
-// Store holds the posts it was loaded with, newest created first.
+// Store holds the posts it was loaded with, most recently updated first.
 type Store struct {
 	posts  []Post
 	bySlug map[string]Post
@@ -80,7 +91,16 @@ func Load(fsys fs.FS, includeDrafts bool) (*Store, error) {
 		s.bySlug[post.Slug] = post
 	}
 
-	sort.Slice(s.posts, func(i, j int) bool { return s.posts[i].Created.After(s.posts[j].Created) })
+	sort.Slice(s.posts, func(i, j int) bool {
+		a, b := s.posts[i], s.posts[j]
+		if !a.Updated.Equal(b.Updated) {
+			return a.Updated.After(b.Updated)
+		}
+		if !a.Created.Equal(b.Created) {
+			return a.Created.After(b.Created)
+		}
+		return a.Slug < b.Slug
+	})
 	return s, nil
 }
 
@@ -106,6 +126,10 @@ func parse(md goldmark.Markdown, fsys fs.FS, name string) (Post, error) {
 		Description: str(fm["description"]),
 		Body:        template.HTML(buf.String()),
 	}
+	post.ReadingMinutes = readingMinutes(src)
+	for _, m := range blogLink.FindAllStringSubmatch(buf.String(), -1) {
+		post.Links = append(post.Links, m[1])
+	}
 	if post.Title == "" {
 		return Post{}, fmt.Errorf("front matter needs a title")
 	}
@@ -126,6 +150,18 @@ func parse(md goldmark.Markdown, fsys fs.FS, name string) (Post, error) {
 	return post, nil
 }
 
+// readingMinutes estimates reading time from the Markdown body, leaving out
+// the front matter.
+func readingMinutes(src []byte) int {
+	body := string(src)
+	if rest, ok := strings.CutPrefix(body, "---"); ok {
+		if _, after, ok := strings.Cut(rest, "\n---"); ok {
+			body = after
+		}
+	}
+	return max(1, (len(strings.Fields(body))+wordsPerMinute-1)/wordsPerMinute)
+}
+
 func parseDate(fm map[string]any, key string) (time.Time, error) {
 	t, err := time.Parse(dateLayout, str(fm[key]))
 	if err != nil {
@@ -141,8 +177,48 @@ func str(v any) string {
 	return strings.TrimSpace(fmt.Sprint(v))
 }
 
-// All returns the loaded posts, newest created first.
+// All returns the loaded posts, most recently updated first, then newest
+// created, then by slug so the order is stable.
 func (s *Store) All() []Post { return s.posts }
+
+// Related returns up to n other posts to suggest after the post with the
+// given slug: posts it links to first, then the newest of the rest.
+func (s *Store) Related(slug string, n int) []Post {
+	var out []Post
+	seen := map[string]bool{slug: true}
+	add := func(p Post) {
+		if len(out) < n && !seen[p.Slug] {
+			seen[p.Slug] = true
+			out = append(out, p)
+		}
+	}
+	if p, ok := s.bySlug[slug]; ok {
+		for _, l := range p.Links {
+			if linked, ok := s.bySlug[l]; ok {
+				add(linked)
+			}
+		}
+	}
+	for _, p := range s.posts {
+		add(p)
+	}
+	return out
+}
+
+// BrokenLinks reports, for each loaded post, the slugs it links to that
+// aren't loaded. On the live site, where drafts aren't loaded, these are
+// links that would 404.
+func (s *Store) BrokenLinks() map[string][]string {
+	broken := make(map[string][]string)
+	for _, p := range s.posts {
+		for _, l := range p.Links {
+			if _, ok := s.bySlug[l]; !ok {
+				broken[p.Slug] = append(broken[p.Slug], l)
+			}
+		}
+	}
+	return broken
+}
 
 // Get returns the loaded post with the given slug.
 func (s *Store) Get(slug string) (Post, bool) {

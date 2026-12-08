@@ -37,6 +37,6 @@ of the right section.
 
 ## Fractional model and buying decisions
 23. Fractional, full-time, or consultancy: choosing Salesforce leadership at your stage. (done: fractional-full-time-or-consultancy)
-24. What to expect in the first 90 days of an architecture review. (done: first-90-days-of-an-architecture-review)
+24. What to expect from a Salesforce architecture review (originally "the first 90 days"). (done: what-to-expect-from-an-architecture-review)
 25. Questions to ask before hiring a Salesforce partner for a big project. (done: questions-to-ask-before-hiring-a-salesforce-partner)
 26. Agentforce and AI won't fix a messy org. They'll scale the mess. (done: agentforce-and-ai-wont-fix-a-messy-org)

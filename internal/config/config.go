@@ -12,9 +12,12 @@ import (
 )
 
 type Config struct {
-	Port         string
+	Port string
+	// ContactEmail is shown in the footer. Empty hides it.
 	ContactEmail string
 	BookingURL   string
+	// LinkedInURL is the profile linked from the footer. Empty hides it.
+	LinkedInURL string
 	// SiteURL is the public origin, without a trailing slash, used for
 	// absolute URLs in sitemap.xml and robots.txt.
 	SiteURL string
@@ -40,7 +43,8 @@ func Load() (Config, error) {
 	}
 	return Config{
 		Port:         getenv("PORT", "8080"),
-		ContactEmail: getenv("CONTACT_EMAIL", "hello@example.com"),
+		ContactEmail: os.Getenv("CONTACT_EMAIL"),
+		LinkedInURL:  os.Getenv("LINKEDIN_URL"),
 		BookingURL:   getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
 		SiteURL:      strings.TrimRight(getenv("SITE_URL", "https://themottadvisory.com"), "/"),
 		GTMID:        getenv("GTM_ID", "GTM-57392LZ4"),

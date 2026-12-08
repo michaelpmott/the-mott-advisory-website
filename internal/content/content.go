@@ -21,6 +21,14 @@ type Site struct {
 	Tagline      string
 	BookingURL   string
 	Year         int
+	// SiteURL is the public origin, without a trailing slash.
+	SiteURL string
+	// CanonicalURL is this page's absolute URL. Empty leaves out the
+	// canonical and og:url tags, as on a 404 page.
+	CanonicalURL string
+	// ContactEmail and LinkedInURL are shown in the footer when set.
+	ContactEmail string
+	LinkedInURL  string
 	// GTMID is the Google Tag Manager container ID. Empty means the page
 	// loads no analytics.
 	GTMID string
@@ -40,20 +48,28 @@ func NewSite(bookingURL, gtmID string) Site {
 	}
 }
 
+// PostLink is a blog post as listed outside the blog, such as on the home page.
+type PostLink struct {
+	Slug        string
+	Title       string
+	Description string
+}
+
 type Page struct {
 	Site
-	ContactEmail string
-	Symptoms     []string
-	Benefits     []Item
-	Services     []Item
-	Phases       []Phase
+	Symptoms []string
+	Benefits []Item
+	Services []Item
+	Phases   []Phase
+	// RecentPosts are the newest published posts.
+	RecentPosts []PostLink
 }
 
 // Home returns the landing page content.
-func Home(site Site, contactEmail string) Page {
+func Home(site Site, recent []PostLink) Page {
 	return Page{
-		Site:         site,
-		ContactEmail: contactEmail,
+		Site:        site,
+		RecentPosts: recent,
 		Symptoms: []string{
 			"Leadership has stopped trusting the pipeline numbers.",
 			"Every release comes with a round of “what broke this time?”",
@@ -76,11 +92,11 @@ func Home(site Site, contactEmail string) Page {
 			{
 				Label:  "Step 1",
 				Title:  "Discovery & Roadmap",
-				Timing: "First 90 days",
+				Timing: "Usually 1–3 months",
 				Points: []string{
 					"A thorough review of your architecture, security model, and automation",
 					"A ranked list of risks, explained in terms of business impact",
-					"A sequenced roadmap sized for the team you already have",
+					"A sequenced roadmap sized for your team, budget, and priorities",
 				},
 			},
 			{

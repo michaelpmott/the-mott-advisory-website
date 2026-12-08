@@ -1,9 +1,12 @@
 package blog
 
 import (
+	"io/fs"
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	sitecontent "github.com/michaelmott/the_mott_advisory/content"
 )
 
 func TestLoad(t *testing.T) {
@@ -20,8 +23,9 @@ func TestLoad(t *testing.T) {
 	}
 
 	all := s.All()
-	if len(all) != 3 || all[0].Slug != "newer" || all[1].Slug != "notdraft" || all[2].Slug != "older" {
-		t.Fatalf("want [newer notdraft older], got %+v", all)
+	// older was created first but updated last, so it leads.
+	if len(all) != 3 || all[0].Slug != "older" || all[1].Slug != "newer" || all[2].Slug != "notdraft" {
+		t.Fatalf("want [older newer notdraft], got %+v", all)
 	}
 	if _, ok := s.Get("draft"); ok {
 		t.Error("draft post should not be published")
@@ -76,5 +80,60 @@ func TestLoadRejectsBadFrontMatter(t *testing.T) {
 				t.Error("expected an error")
 			}
 		})
+	}
+}
+
+func TestLinksRelatedAndReadingTime(t *testing.T) {
+	long := strings.Repeat("word ", 500)
+	fsys := fstest.MapFS{
+		"a.md":     {Data: []byte("---\ntitle: A\ncreated: 2026-01-01\nupdated: 2026-01-01\n---\n\nSee [c](/blog/c) and [gone](/blog/gone).\n")},
+		"b.md":     {Data: []byte("---\ntitle: B\ncreated: 2026-03-01\nupdated: 2026-03-01\n---\n\n" + long + "\n")},
+		"c.md":     {Data: []byte("---\ntitle: C\ncreated: 2026-02-01\nupdated: 2026-02-01\n---\n\nSee [draft](/blog/draft).\n")},
+		"draft.md": {Data: []byte("---\ntitle: D\ncreated: 2026-04-01\nupdated: 2026-04-01\ndraft: true\n---\n\nNot yet\n")},
+	}
+	s, err := Load(fsys, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	a, _ := s.Get("a")
+	if strings.Join(a.Links, ",") != "c,gone" {
+		t.Errorf("a links = %v", a.Links)
+	}
+	if a.ReadingMinutes != 1 {
+		t.Errorf("a reading minutes = %d, want 1", a.ReadingMinutes)
+	}
+	if b, _ := s.Get("b"); b.ReadingMinutes != 3 {
+		t.Errorf("b reading minutes = %d, want 3", b.ReadingMinutes)
+	}
+
+	var got []string
+	for _, p := range s.Related("a", 2) {
+		got = append(got, p.Slug)
+	}
+	if strings.Join(got, ",") != "c,b" {
+		t.Errorf("related to a = %v, want [c b] (linked first, then newest)", got)
+	}
+
+	broken := s.BrokenLinks()
+	if strings.Join(broken["a"], ",") != "gone" || strings.Join(broken["c"], ",") != "draft" || len(broken) != 2 {
+		t.Errorf("broken links = %v", broken)
+	}
+}
+
+// TestPublishedPostsLinkOnlyToPublishedPosts checks the real posts: on the
+// live site, a link to a draft or a missing post would 404. Publish the
+// linked post first, or remove the link.
+func TestPublishedPostsLinkOnlyToPublishedPosts(t *testing.T) {
+	posts, err := fs.Sub(sitecontent.BlogFS, "blog")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := Load(posts, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for slug, links := range s.BrokenLinks() {
+		t.Errorf("published post %s links to unpublished or missing posts: %v", slug, links)
 	}
 }

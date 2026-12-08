@@ -58,3 +58,17 @@ func TestDevelopment(t *testing.T) {
 		}
 	}
 }
+
+func TestNoAnalyticsByDefault(t *testing.T) {
+	t.Chdir(t.TempDir()) // no .env here
+	t.Setenv("GTM_ID", "")
+	os.Unsetenv("GTM_ID")
+
+	cfg, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.GTMID != "" {
+		t.Errorf("GTMID = %q, want empty when GTM_ID is unset", cfg.GTMID)
+	}
+}

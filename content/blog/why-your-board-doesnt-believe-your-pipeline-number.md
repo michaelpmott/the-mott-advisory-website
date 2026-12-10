@@ -1,13 +1,15 @@
 ---
 title: Why your board doesn't believe your pipeline number
-created: 2026-12-03
-updated: 2026-12-03
+created: 2026-12-10
+updated: 2026-12-10
 description: When leadership quietly rebuilds the forecast in a spreadsheet, the problem usually isn't the reps. It's how the org was built.
-draft: true
+draft: false
 topic: leadership
 ---
 
 There's a moment in a lot of board meetings where someone asks how confident you are in the pipeline number, and everyone in the room knows the honest answer is "not very."
+
+It might be a PE operating partner, your investors, or the owner across the table. The problem is the same.
 
 So the number gets rebuilt in a spreadsheet the night before. A sales leader adjusts it by feel. Finance applies its own haircut. By the time it reaches the board, Salesforce is the starting point for the forecast rather than the source of it.
 

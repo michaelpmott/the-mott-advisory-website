@@ -22,7 +22,7 @@ has to go live after the posts it links to, or on the same day.
 
 ### Week 1
 
-- [ ] **Why your board doesn't believe your pipeline number**  
+- [X] **Why your board doesn't believe your pipeline number**  
   `why-your-board-doesnt-believe-your-pipeline-number` · leadership.
 - [ ] **Workflow Rules and Process Builder are retired. Now what?**  
   `workflow-rules-and-process-builder-are-retired` · automation.

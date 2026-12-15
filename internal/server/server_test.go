@@ -96,3 +96,34 @@ func TestBlogTopicFilter(t *testing.T) {
 		t.Error("post should show its topic and topic call to action")
 	}
 }
+
+func TestLegacySlugsRedirect(t *testing.T) {
+	h, err := New(config.Config{Env: "production"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/blog/automation-structure-per-object", nil))
+	if rec.Code != http.StatusMovedPermanently {
+		t.Fatalf("status %d, want %d", rec.Code, http.StatusMovedPermanently)
+	}
+	if got, want := rec.Header().Get("Location"), "/blog/one-object-one-trigger-one-flow"; got != want {
+		t.Errorf("Location %q, want %q", got, want)
+	}
+}
+
+// TestLegacySlugTargetsExist guards against a later rename leaving a redirect
+// that points at a post which no longer exists. Development loads drafts too.
+func TestLegacySlugTargetsExist(t *testing.T) {
+	h, err := New(config.Config{Env: "development"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for old, current := range legacySlugs {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/blog/"+current, nil))
+		if rec.Code != http.StatusOK {
+			t.Errorf("%s redirects to /blog/%s, which returns %d", old, current, rec.Code)
+		}
+	}
+}

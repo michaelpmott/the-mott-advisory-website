@@ -155,8 +155,13 @@ func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
-	post, ok := s.blog.Get(chi.URLParam(r, "slug"))
+	slug := chi.URLParam(r, "slug")
+	post, ok := s.blog.Get(slug)
 	if !ok {
+		if current, renamed := legacySlugs[slug]; renamed {
+			http.Redirect(w, r, "/blog/"+current, http.StatusMovedPermanently)
+			return
+		}
 		s.handleNotFound(w, r)
 		return
 	}

@@ -72,3 +72,17 @@ func TestNoAnalyticsByDefault(t *testing.T) {
 		t.Errorf("GTMID = %q, want empty when GTM_ID is unset", cfg.GTMID)
 	}
 }
+
+func TestEmailFromQuotes(t *testing.T) {
+	const want = "Me <hi@example.com>"
+	for _, v := range []string{want, `"` + want + `"`, `'` + want + `'`} {
+		t.Setenv("EMAIL_FROM", v)
+		cfg, err := Load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cfg.EmailFrom != want {
+			t.Errorf("%s: got %s", v, cfg.EmailFrom)
+		}
+	}
+}

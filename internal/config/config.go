@@ -56,7 +56,7 @@ func Load() (Config, error) {
 	return Config{
 		Port:              getenv("PORT", "8080"),
 		ContactEmail:      os.Getenv("CONTACT_EMAIL"),
-		EmailFrom:         os.Getenv("EMAIL_FROM"),
+		EmailFrom:         unquote(os.Getenv("EMAIL_FROM")),
 		ForwardEmailToken: os.Getenv("FORWARDEMAIL_API_TOKEN"),
 		LinkedInURL:       os.Getenv("LINKEDIN_URL"),
 		BookingURL:        getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
@@ -64,6 +64,17 @@ func Load() (Config, error) {
 		GTMID:             os.Getenv("GTM_ID"),
 		Env:               getenv("APP_ENV", "production"),
 	}, nil
+}
+
+// unquote removes one pair of matching quotes around s. Hosting dashboards
+// keep quotes that a .env file would drop, so a value copied from one to the
+// other can arrive with them.
+func unquote(s string) string {
+	s = strings.TrimSpace(s)
+	if len(s) >= 2 && (s[0] == '"' || s[0] == '\'') && s[len(s)-1] == s[0] {
+		return s[1 : len(s)-1]
+	}
+	return s
 }
 
 func getenv(key, fallback string) string {
@@ -99,9 +110,7 @@ func loadDotEnv(path string) error {
 			return fmt.Errorf("%s line %d: want KEY=VALUE", path, n)
 		}
 		val = strings.TrimSpace(val)
-		if len(val) >= 2 && (val[0] == '"' || val[0] == '\'') && val[len(val)-1] == val[0] {
-			val = val[1 : len(val)-1]
-		}
+		val = unquote(val)
 		if _, set := os.LookupEnv(key); !set {
 			os.Setenv(key, val)
 		}

@@ -264,3 +264,16 @@ func TestPagesLinkToScorecard(t *testing.T) {
 		t.Errorf("tagged link: status %d, want the untagged canonical address", code)
 	}
 }
+
+// TestBadEmailSettingKeepsSiteUp checks that a mistyped sender only turns off
+// the email form.
+func TestBadEmailSettingKeepsSiteUp(t *testing.T) {
+	h, err := New(config.Config{Env: "production", EmailFrom: "nope", ForwardEmailToken: "x", ContactEmail: "owner@example.com"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := post(h, "/scorecard/results", answered("1"))
+	if rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "/scorecard/email") {
+		t.Errorf("status %d, want results without the email form", rec.Code)
+	}
+}

@@ -82,7 +82,9 @@ func New(cfg config.Config) (http.Handler, error) {
 	}
 	mailer, err := email.NewForwardEmail(cfg.EmailFrom, cfg.ForwardEmailToken)
 	if err != nil {
-		return nil, err
+		// Email is optional, so a bad setting shouldn't take the site down.
+		log.Printf("scorecard emails are off: %v", err)
+		return newHandler(cfg, nil)
 	}
 	return newHandler(cfg, mailer)
 }

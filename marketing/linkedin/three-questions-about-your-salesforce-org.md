@@ -20,8 +20,6 @@ If nobody can, every change is a guess, and you pay for the wrong guesses after 
 3. Has anything been removed from the org in the last six months?
 Healthy orgs prune. The others only grow, and every new request takes a little longer than the last.
 
-A "sort of" counts as an answer. So does "it depends who you ask."
-
 You don't need to know how Salesforce works to spot a problem. You need to know what to ask.
 
 I put these and seven more into a short scorecard for business leaders. You see your score right away, with no sign-up.

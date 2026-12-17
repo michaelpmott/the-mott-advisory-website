@@ -71,7 +71,8 @@ Do this once `/scorecard` is live:
    this link:
    `https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=profile`
 2. Publish the launch post,
-   `linkedin/three-questions-about-your-salesforce-org.md`.
+   `linkedin/three-questions-about-your-salesforce-org.md`, on Tuesday,
+   January 5, 2027, once the holidays are over.
 3. Every 4 to 6 weeks, run `/linkedin-post scorecard` for another one. Blog
    posts keep linking to their own write-up: one link per post.
 4. In comments and messages, share it only when someone describes a problem it

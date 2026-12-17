@@ -1,0 +1,42 @@
+{{define "title"}}{{if .Missing}}Error: {{end}}{{pageTitle "Salesforce Org Health Scorecard" .BusinessName}}{{end}}
+{{define "description"}}Ten questions for business leaders, no technical background required, to see whether your Salesforce org is healthy, drifting, or at risk.{{end}}
+{{define "head"}}
+  <script type="application/ld+json">{{.JSONLD}}</script>
+{{- end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container narrow">
+    <p class="eyebrow">Org health scorecard</p>
+    <h1>How healthy is your Salesforce org?</h1>
+    <p class="section-intro">Ten questions for business leaders. You don’t need a technical background. If nobody knows the answer, choose “No.” You’ll see your score straight away, with no sign-up.</p>
+  </div>
+</section>
+
+<section class="scorecard">
+  <div class="container narrow">
+    {{with .Missing}}
+    <div class="form-error" role="alert">
+      <p>Answer {{if eq (len .) 1}}one more question{{else}}these {{len .}} questions{{end}} to see your score:</p>
+      <ul>{{range .}}<li><a href="#{{.Name}}">{{.Number}}. {{.Text}}</a></li>{{end}}</ul>
+    </div>
+    {{end}}
+    <form method="post" action="/scorecard/results">
+      {{range .Areas}}
+      <h2>{{.Title}}</h2>
+      {{range $q := .Questions}}
+      <fieldset class="question{{if .Missing}} missing{{end}}" id="{{.Name}}" aria-describedby="{{.Name}}-hint">
+        <legend>{{.Number}}. {{.Text}}</legend>
+        <p id="{{.Name}}-hint">{{if .Missing}}<strong>Choose an answer.</strong> {{end}}{{.Hint}}</p>
+        <div class="choices">
+          {{range $.Answers}}
+          <label><input type="radio" name="{{$q.Name}}" value="{{.Points}}" required{{if eq .Points $q.Selected}} checked{{end}}> <span>{{.Label}}</span></label>
+          {{end}}
+        </div>
+      </fieldset>
+      {{end}}
+      {{end}}
+      <button class="btn" type="submit">See my score</button>
+    </form>
+  </div>
+</section>
+{{end}}

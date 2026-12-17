@@ -15,6 +15,9 @@ They aren't part of the site build. `content/content.go` embeds only
 - If the user gives a topic, check whether a blog post already covers it. If one
   does, use it as the source. If none does, write a standalone post and set
   `source: standalone`.
+- If the user asks for a post about the scorecard, use `source: scorecard`. Its
+  questions are in `internal/content/scorecard.go`. Build the post around one to
+  three of them that earlier scorecard posts haven't used.
 - If the user gives nothing, list the posts in `content/blog/` that have
   `draft: false`. Leave out any that already appear as `source:` in a file in
   `marketing/linkedin/`. Suggest 3, each with a one-line reason it would work
@@ -51,7 +54,9 @@ comment counts.
 4. **Takeaway.** One line with the opinion or lesson.
 5. **Optional question.** Only a low-risk question that invites advice, such as
    "What step would you add?" Never one that requires a confession.
-6. **Link.** For a blog source:
+6. **Link.** Use one link per post. For the scorecard:
+   `Score your org in ten questions: https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=post&utm_campaign=<file name without .md>`.
+   For a blog source:
    `Full write-up: https://themottadvisory.com/blog/<slug>`. Put it at the end
    of the post. Also tell the user they can move it to the first comment
    instead, because LinkedIn may show posts with links to fewer people.
@@ -82,12 +87,12 @@ LinkedIn-specific rules:
 ## 5. File format
 
 Save to `marketing/linkedin/<slug>.md`. For a blog source, use the blog post's
-slug. For a standalone post, make a short slug from the hook, at most about 6
+slug. For a scorecard or standalone post, make a short slug from the hook, at most about 6
 words. If a file with that name already exists, add `-2`, `-3`, and so on.
 
 ```markdown
 ---
-source: <blog-slug or standalone>
+source: <blog-slug, scorecard, or standalone>
 created: YYYY-MM-DD
 status: draft
 hook_variants:

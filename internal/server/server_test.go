@@ -127,3 +127,17 @@ func TestLegacySlugTargetsExist(t *testing.T) {
 		}
 	}
 }
+
+func TestMovedPostsRedirect(t *testing.T) {
+	get := liveSite(t)
+	h := scorecardSite(t, nil)
+	for slug, path := range movedPosts {
+		rec := serve(t, h, http.MethodGet, "/blog/"+slug)
+		if rec.Code != http.StatusMovedPermanently || rec.Header().Get("Location") != path {
+			t.Errorf("%s: status %d to %q, want %s", slug, rec.Code, rec.Header().Get("Location"), path)
+		}
+		if code, _ := get(path); code != http.StatusOK {
+			t.Errorf("%s returns %d", path, code)
+		}
+	}
+}

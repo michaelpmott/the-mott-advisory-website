@@ -18,17 +18,21 @@ import (
 	"github.com/michaelmott/the_mott_advisory/internal/blog"
 	"github.com/michaelmott/the_mott_advisory/internal/config"
 	"github.com/michaelmott/the_mott_advisory/internal/content"
+	"github.com/michaelmott/the_mott_advisory/internal/email"
 	"github.com/michaelmott/the_mott_advisory/web"
 )
 
 // pages are the templates rendered inside layout.html. Each defines its own
 // "content" block, so each gets its own template set.
-var pages = []string{"index.html", "blog_index.html", "blog_post.html", "service.html", "about.html", "not_found.html"}
+var pages = []string{"index.html", "blog_index.html", "blog_post.html", "service.html", "about.html", "scorecard.html", "scorecard_results.html", "privacy.html", "not_found.html"}
 
 type Server struct {
 	cfg   config.Config
 	pages map[string]*template.Template
 	blog  *blog.Store
+	// mailer sends scorecard results. It's nil when email isn't set up.
+	mailer     email.Sender
+	emailLimit emailLimit
 }
 
 type blogIndexData struct {
@@ -73,6 +77,19 @@ type serviceData struct {
 
 // New parses templates, loads blog posts, and returns the site's HTTP handler.
 func New(cfg config.Config) (http.Handler, error) {
+	if !cfg.EmailEnabled() {
+		return newHandler(cfg, nil)
+	}
+	mailer, err := email.NewForwardEmail(cfg.EmailFrom, cfg.ForwardEmailToken)
+	if err != nil {
+		return nil, err
+	}
+	return newHandler(cfg, mailer)
+}
+
+// newHandler is New with the email sender passed in. A nil mailer turns off
+// emailed scorecard results.
+func newHandler(cfg config.Config, mailer email.Sender) (http.Handler, error) {
 	tmpls, err := parsePages()
 	if err != nil {
 		return nil, err
@@ -83,7 +100,7 @@ func New(cfg config.Config) (http.Handler, error) {
 		return nil, err
 	}
 
-	s := &Server{cfg: cfg, pages: tmpls, blog: posts}
+	s := &Server{cfg: cfg, pages: tmpls, blog: posts, mailer: mailer}
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
@@ -103,6 +120,16 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Get("/blog", s.handleBlogIndex)
 	r.Get("/blog/{slug}", s.handleBlogPost)
 	r.Get("/services/{slug}", s.handleService)
+	r.Get("/privacy", s.handlePrivacy)
+	r.Get("/scorecard", s.handleScorecard)
+	r.Get("/scorecard/results", redirectToScorecard)
+	r.Get("/scorecard/email", redirectToScorecard)
+	r.Group(func(r chi.Router) {
+		// Refuse forms submitted from other sites.
+		r.Use(http.NewCrossOriginProtection().Handler)
+		r.Post("/scorecard/results", s.handleScorecardResults)
+		r.Post("/scorecard/email", s.handleScorecardEmail)
+	})
 	r.Get("/healthz", handleHealth)
 	r.Get("/robots.txt", s.handleRobots)
 	r.Get("/sitemap.xml", s.handleSitemap)
@@ -217,6 +244,10 @@ func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		if current, renamed := legacySlugs[slug]; renamed {
 			http.Redirect(w, r, "/blog/"+current, http.StatusMovedPermanently)
+			return
+		}
+		if path, moved := movedPosts[slug]; moved {
+			http.Redirect(w, r, path, http.StatusMovedPermanently)
 			return
 		}
 		s.handleNotFound(w, r)

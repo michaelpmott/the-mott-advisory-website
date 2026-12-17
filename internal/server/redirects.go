@@ -23,11 +23,16 @@ var legacySlugs = map[string]string{
 	"release-what-broke":                      "every-release-shouldnt-come-with-what-broke-this-time",
 	"sales-finance-one-number":                "sales-and-finance-should-agree-on-one-number",
 	"salesforce-cleanup-80-20":                "the-80-20-of-salesforce-cleanup",
-	"salesforce-health-scorecard":             "what-a-healthy-salesforce-org-looks-like",
 	"salesforce-isnt-slow":                    "salesforce-isnt-slow-your-org-is",
 	"sandbox-strategy-one-admin":              "sandbox-strategy-for-teams-with-only-one-admin",
 	"validation-rules-contract":               "validation-rules-are-a-contract-not-a-fence",
 	"when-flow-is-wrong":                      "when-flow-is-the-wrong-answer",
 	"who-builds-in-production":                "who-should-be-allowed-to-build-in-production",
 	"workflow-process-builder-migration":      "workflow-rules-and-process-builder-are-retired",
+}
+
+// movedPosts maps the slugs of posts that became pages to the page's path.
+var movedPosts = map[string]string{
+	"salesforce-health-scorecard":              "/scorecard",
+	"what-a-healthy-salesforce-org-looks-like": "/scorecard",
 }

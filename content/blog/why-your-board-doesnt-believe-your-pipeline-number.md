@@ -57,4 +57,4 @@ You don't need a full rebuild to start earning trust back. Start here:
 
 A trustworthy pipeline number isn't something you produce at the end of the quarter. It's the byproduct of an org where the stages mean something, the data has owners, and the reports agree.
 
-If your team has been rebuilding the forecast outside Salesforce for a while, the causes usually run deeper than one sweep will fix. That's exactly what an architecture review is meant to uncover.
+If your team has been rebuilding the forecast outside Salesforce for a while, the causes usually run deeper than one sweep will fix. To see where yours might be, [score your org in ten questions](/scorecard).

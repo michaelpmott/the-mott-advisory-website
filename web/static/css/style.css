@@ -326,3 +326,52 @@ section[id] { scroll-margin-top: 68px; }
 .next-step { margin-top: 1.25rem; color: #fff; }
 
 .nowrap { white-space: nowrap; }
+
+/* Scorecard */
+.scorecard { padding: 2.5rem 0 var(--section-y); }
+.scorecard h2 { font-size: 1.6rem; margin-top: 2.5rem; }
+.scorecard .container > h2:first-child, .scorecard form > h2:first-child { margin-top: 0; }
+.scorecard .more-link { margin-top: 0; }
+.symptoms .more-link { margin-top: 1.25rem; }
+.question { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; margin: 0 0 1.25rem; min-width: 0; scroll-margin-top: 84px; }
+.question.missing { border-color: #b3261e; }
+.question legend { float: left; width: 100%; padding: 0; font-weight: 600; color: var(--navy); }
+.question legend + * { clear: both; }
+.question p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+.question p strong { color: #b3261e; }
+.choices { display: grid; gap: 0.5rem; }
+@media (min-width: 640px) { .choices { grid-template-columns: repeat(3, 1fr); } }
+.choices label { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.85rem; border: 1px solid #8593a1; border-radius: 8px; cursor: pointer; }
+.choices label:hover { border-color: var(--accent-dark); }
+.choices label:has(:checked) { border-color: var(--accent-dark); background: #e9f4fc; }
+.choices label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choices input { accent-color: var(--accent-dark); width: 1.1rem; height: 1.1rem; margin: 0; flex: none; }
+button.btn { font-family: inherit; font-size: 1rem; cursor: pointer; }
+.form-error { border-left: 4px solid #b3261e; background: #fdf0ef; color: #7d1a14; padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+.form-error p { font-weight: 600; margin: 0 0 0.5rem; }
+.form-error ul { margin: 0; padding-left: 1.1rem; }
+.form-error a { color: inherit; }
+.area-scores { list-style: none; margin: 0; padding: 0; }
+.area-scores li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.area-scores strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+.area-scores meter { width: 100%; grid-column: 1 / -1; grid-row: 2; }
+/* Brand blue, since browsers color meters green whatever the score. */
+.area-scores meter::-webkit-meter-bar { background: var(--line); border: 0; border-radius: 999px; }
+.area-scores meter::-webkit-meter-optimum-value { background: var(--accent-dark); border-radius: 999px; }
+.area-scores meter::-moz-meter-bar { background: var(--accent-dark); }
+@media (min-width: 640px) {
+  .area-scores li { grid-template-columns: 14rem 1fr 6rem; }
+  .area-scores meter { grid-column: auto; grid-row: auto; }
+  .area-scores strong { text-align: right; }
+}
+.email-panel { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 2.5rem 0; }
+.email-panel h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.email-panel p { margin-bottom: 1rem; }
+.email-panel [role=status] p { margin-bottom: 0; }
+.email-form label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+.email-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.email-row input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: 0.6rem 0.85rem; border: 1px solid #8593a1; border-radius: 8px; }
+.hp { position: absolute; left: -9999px; }
+.footer-pages { display: flex; gap: 1.25rem; }
+.footer-pages a { color: #c3d3e3; text-decoration: none; }
+.footer-pages a:hover { color: #fff; }

@@ -1,0 +1,26 @@
+{{define "title"}}{{pageTitle "Privacy" .BusinessName}}{{end}}
+{{define "description"}}What this site collects, why, and how to have it deleted.{{end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container narrow">
+    <h1>Privacy</h1>
+  </div>
+</section>
+<div class="container narrow prose">
+  <p>{{.BusinessName}} is run by {{.OwnerName}}. This page covers what this site collects and what I do with it.</p>
+
+  <h2>The scorecard</h2>
+  <p>Your answers are used to work out your score. The site doesn’t save them.</p>
+  <p>If you ask for your results by email, I get a copy of your email address, your score, and your answers. I use them to send your results, and I may follow up once personally. I don’t add you to a mailing list, and I don’t sell or share your address. The emails are delivered by <a href="https://forwardemail.net/en/privacy" target="_blank" rel="noopener">Forward Email</a>.</p>
+
+  <h2>Site visits</h2>
+  <p>This site uses Google Analytics to see which pages people visit. It uses cookies to do that. Google explains <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how it uses this information</a>. Fonts also load from Google.</p>
+  <p>The server keeps standard logs of requests, which include IP addresses, to keep the site running and secure.</p>
+
+  <h2>Booking a call</h2>
+  <p>Booking links go to Cal.com, which collects what you enter there under <a href="https://cal.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.</p>
+
+  <h2>Having your information deleted</h2>
+  <p>{{if .ContactEmail}}Email <a href="mailto:{{.ContactEmail}}">{{.ContactEmail}}</a>{{else}}Contact me{{end}} and I’ll delete your email address and results, or tell you what I have.</p>
+</div>
+{{end}}

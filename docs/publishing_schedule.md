@@ -84,8 +84,7 @@ has to go live after the posts it links to, or on the same day.
 
 ### Week 9
 
-- [ ] **What a healthy Salesforce org looks like: a one-page scorecard**  
-  `what-a-healthy-salesforce-org-looks-like` · leadership. Needs week 2's architecture review post to be live first.
+- [ ] Open slot for a new post.
 - [ ] **Who should be allowed to build in production?**  
   `who-should-be-allowed-to-build-in-production` · governance. Needs week 3's release post to be live first.
 
@@ -109,7 +108,6 @@ mistake, but only after you've made it.
 - why-your-board-doesnt-believe-your-pipeline-number → sales-and-finance-should-agree-on-one-number
 - every-release-shouldnt-come-with-what-broke-this-time → who-should-be-allowed-to-build-in-production
 - page-layouts-are-a-symptom → your-org-is-a-museum-of-past-reorgs
-- what-to-expect-from-an-architecture-review → what-a-healthy-salesforce-org-looks-like
 - questions-to-ask-before-hiring-a-salesforce-partner → fractional-full-time-or-consultancy
 
 When a new draft links to other drafts, add it below the posts it links to and

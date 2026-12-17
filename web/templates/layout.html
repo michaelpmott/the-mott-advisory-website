@@ -61,6 +61,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; {{.Year}} {{.BusinessName}}. All rights reserved.</p>
+      <p class="footer-pages"><a href="/scorecard">Org health scorecard</a> <a href="/privacy">Privacy</a></p>
       {{- if or .ContactEmail .LinkedInURL}}
       <p class="footer-links">
         {{- with .ContactEmail}}<a href="mailto:{{.}}">{{.}}</a>{{end}}

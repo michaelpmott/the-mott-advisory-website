@@ -23,6 +23,7 @@ Run one of these in Claude Code from the repo root:
 | `/linkedin-post` | Suggests 3 published blog posts that don't have a LinkedIn post yet, and asks you to pick one. |
 | `/linkedin-post <blog-slug>` | Writes a post from that blog post. Example: `/linkedin-post how-to-safely-delete-a-field-nobody-admits-to-using` |
 | `/linkedin-post <topic>` | Uses a blog post that covers the topic. If none does, it writes a post that doesn't link to the blog. |
+| `/linkedin-post scorecard` | Writes a post around one to three of the scorecard's questions, linking to the scorecard. |
 
 You can also ask in plain words, for example "write a LinkedIn post about
 sandbox strategy".
@@ -30,7 +31,7 @@ sandbox strategy".
 ### What you get
 
 - A file at `marketing/linkedin/<slug>.md` with:
-  - `source`: the blog slug, or `standalone`
+  - `source`: the blog slug, `scorecard`, or `standalone`
   - `created`: the date
   - `status: draft`
   - `hook_variants`: two alternative opening lines
@@ -61,6 +62,23 @@ sandbox strategy".
 4. Post on a weekday morning and reply to comments within the first hour.
 5. Change `status: draft` to `status: posted` in the file. The skill uses the
    files in `marketing/linkedin/` to avoid reusing a blog post or hook.
+
+### Promoting the scorecard
+
+Do this once `/scorecard` is live:
+
+1. Add it as the first item in your LinkedIn profile's Featured section, with
+   this link:
+   `https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=profile`
+2. Publish the launch post,
+   `linkedin/three-questions-about-your-salesforce-org.md`.
+3. Every 4 to 6 weeks, run `/linkedin-post scorecard` for another one. Blog
+   posts keep linking to their own write-up: one link per post.
+4. In comments and messages, share it only when someone describes a problem it
+   would help with.
+
+The `utm_` tags show in Google Analytics which link a visitor came from. Don't
+add them to links within the site, because they'd overwrite that.
 
 ### Tips
 

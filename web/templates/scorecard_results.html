@@ -1,0 +1,62 @@
+{{define "title"}}{{if .EmailError}}Error: {{end}}{{pageTitle "Your Salesforce Health Score" .BusinessName}}{{end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container narrow">
+    <p class="eyebrow"><a href="/scorecard">Org health scorecard</a> · Your result</p>
+    <h1>{{.Result.Points}} out of {{.Result.Max}}: {{.Result.Band.Name}}</h1>
+    <p class="section-intro">{{.Result.Band.Summary}}</p>
+  </div>
+</section>
+
+<section class="scorecard">
+  <div class="container narrow">
+    <h2>Your score by area</h2>
+    <ul class="area-scores">
+      {{range .Result.Areas}}
+      <li><span>{{.Title}}</span> <meter min="0" max="{{.Max}}" value="{{.Points}}" aria-hidden="true"></meter> <strong>{{.Points}} out of {{.Max}}</strong></li>
+      {{end}}
+    </ul>
+
+    {{with .Result.Weakest}}
+    <h2>Where to look first: {{.Title}}</h2>
+    <p>{{.Advice}}</p>
+    <p class="more-link"><a href="{{.NextURL}}">{{.NextLabel}} &rarr;</a></p>
+    {{end}}
+  </div>
+</section>
+
+{{if .EmailEnabled}}
+<section class="email-panel" id="email-results">
+  <div class="container narrow">
+    {{if .EmailSent}}
+    <div role="status">
+      <h2>Your results are on their way.</h2>
+      <p>If they don’t arrive in a few minutes, check your spam folder.</p>
+    </div>
+    {{else}}
+    <h2>Email me a copy</h2>
+    <p id="email-note">I’ll send your results, and I may follow up once personally. No mailing list. <a href="/privacy">How I use your email address</a></p>
+    {{with .EmailError}}<p class="form-error" id="email-error" role="alert">{{.}}</p>{{end}}
+    <form class="email-form" method="post" action="/scorecard/email#email-results">
+      {{range .Questions}}<input type="hidden" name="{{.Name}}" value="{{.Selected}}">
+      {{end}}
+      <div class="hp" aria-hidden="true"><label>Leave this blank <input type="text" name="{{.Honeypot}}" tabindex="-1" autocomplete="off"></label></div>
+      <label for="email">Email address</label>
+      <div class="email-row">
+        <input type="email" id="email" name="email" value="{{.Email}}" autocomplete="email" maxlength="254" required aria-describedby="email-note{{if .EmailError}} email-error{{end}}"{{if .EmailError}} aria-invalid="true"{{end}}>
+        <button class="btn" type="submit">Email me my results</button>
+      </div>
+    </form>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="contact">
+  <div class="container contact-inner">
+    <h2>Want to know what’s behind the score?</h2>
+    <p>The scorecard shows whether there’s a problem, not why. Book a free 30-minute call and get an honest read on what’s causing it and what to fix first.</p>
+    <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+  </div>
+</section>
+{{end}}

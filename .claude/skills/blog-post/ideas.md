@@ -8,7 +8,7 @@ of the right section.
 2. Salesforce isn't slow. Your org is: telling platform limits apart from self-inflicted problems, for executives thinking about switching CRMs. (done: salesforce-isnt-slow-your-org-is)
 3. The real cost of "just one more field": admin hours, release risk, and slower onboarding. (done: the-real-cost-of-just-one-more-field)
 4. Your Salesforce admin isn't your architect (and that's not their fault): keeping the lights on vs. designing the house. (done: your-salesforce-admin-isnt-your-architect)
-5. What a healthy Salesforce org looks like: a one-page scorecard leaders can run without technical skills. (done: what-a-healthy-salesforce-org-looks-like)
+5. What a healthy Salesforce org looks like: a one-page scorecard leaders can run without technical skills. (done: it's the interactive page at /scorecard, not a post)
 
 ## Technical debt cleanup
 6. Your org is a museum of past reorgs: the fields, record types, and roles every restructure leaves behind. (done: your-org-is-a-museum-of-past-reorgs)

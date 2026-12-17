@@ -13,9 +13,14 @@ import (
 
 type Config struct {
 	Port string
-	// ContactEmail is shown in the footer. Empty hides it.
+	// ContactEmail is shown in the footer. Empty hides it. It's also where
+	// scorecard notifications go.
 	ContactEmail string
-	BookingURL   string
+	// EmailFrom is the Forward Email alias that sends scorecard results, and
+	// ForwardEmailToken is the account's API token.
+	EmailFrom         string
+	ForwardEmailToken string
+	BookingURL        string
 	// LinkedInURL is the profile linked from the footer. Empty hides it.
 	LinkedInURL string
 	// SiteURL is the public origin, without a trailing slash, used for
@@ -35,6 +40,12 @@ type Config struct {
 // deploy that forgets the setting never shows drafts.
 func (c Config) Development() bool { return c.Env == "development" }
 
+// EmailEnabled reports whether everything needed to email scorecard results is
+// set. Without it, the scorecard works but doesn't offer email.
+func (c Config) EmailEnabled() bool {
+	return c.EmailFrom != "" && c.ForwardEmailToken != "" && c.ContactEmail != ""
+}
+
 // Load reads configuration from environment variables, applying defaults.
 // A .env file in the working directory, if there is one, fills in variables
 // the environment doesn't already set.
@@ -43,13 +54,15 @@ func Load() (Config, error) {
 		return Config{}, err
 	}
 	return Config{
-		Port:         getenv("PORT", "8080"),
-		ContactEmail: os.Getenv("CONTACT_EMAIL"),
-		LinkedInURL:  os.Getenv("LINKEDIN_URL"),
-		BookingURL:   getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
-		SiteURL:      strings.TrimRight(getenv("SITE_URL", "https://themottadvisory.com"), "/"),
-		GTMID:        os.Getenv("GTM_ID"),
-		Env:          getenv("APP_ENV", "production"),
+		Port:              getenv("PORT", "8080"),
+		ContactEmail:      os.Getenv("CONTACT_EMAIL"),
+		EmailFrom:         os.Getenv("EMAIL_FROM"),
+		ForwardEmailToken: os.Getenv("FORWARDEMAIL_API_TOKEN"),
+		LinkedInURL:       os.Getenv("LINKEDIN_URL"),
+		BookingURL:        getenv("BOOKING_URL", "https://cal.com/michaelmott/discovery-call"),
+		SiteURL:           strings.TrimRight(getenv("SITE_URL", "https://themottadvisory.com"), "/"),
+		GTMID:             os.Getenv("GTM_ID"),
+		Env:               getenv("APP_ENV", "production"),
 	}, nil
 }
 

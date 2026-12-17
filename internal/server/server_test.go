@@ -23,7 +23,7 @@ func TestRoutes(t *testing.T) {
 	}{
 		{"/", http.StatusOK, `href="/blog"`},
 		{"/", http.StatusOK, "https://cal.example/book"},
-		{"/blog", http.StatusOK, "<title>Blog | The Mott Advisory</title>"},
+		{"/blog", http.StatusOK, "<title>Salesforce Architecture Blog | The Mott Advisory</title>"},
 		{"/blog/does-not-exist", http.StatusNotFound, "That page doesn’t exist."},
 		{"/nope", http.StatusNotFound, "That page doesn’t exist."},
 	}
@@ -83,7 +83,7 @@ func TestBlogTopicFilter(t *testing.T) {
 	if !strings.Contains(body, "/blog/the-automation-inventory") || strings.Contains(body, `href="/blog/governance-without-bureaucracy"`) {
 		t.Error("automation filter should list only automation posts")
 	}
-	if !strings.Contains(body, "<title>Blog: Flow and automation | The Mott Advisory</title>") {
+	if !strings.Contains(body, "<title>Flow and automation: Salesforce Architecture Blog | The Mott Advisory</title>") {
 		t.Error("filtered title missing")
 	}
 

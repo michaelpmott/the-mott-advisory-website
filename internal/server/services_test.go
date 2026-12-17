@@ -36,9 +36,11 @@ func TestServicePages(t *testing.T) {
 			t.Errorf("%s: status %d", svc.Path(), code)
 		}
 		for _, want := range []string{
-			"<title>" + svc.PageTitle + " | The Mott Advisory</title>",
+			"<title>" + pageTitle(svc.PageTitle, "The Mott Advisory") + "</title>",
 			`<link rel="canonical" href="https://example.com` + svc.Path() + `">`,
 			svc.MetaDescription,
+			`"@type":"Service"`,
+			`"@type":"BreadcrumbList"`,
 		} {
 			if !strings.Contains(html.UnescapeString(body), want) {
 				t.Errorf("%s missing %q", svc.Path(), want)

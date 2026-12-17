@@ -19,7 +19,7 @@ It sounds basic. Very few orgs have one. And without it, every change to your au
 
 **Changes get safer.** Before adding a new Flow, you can see what already runs on that object and avoid overlap or conflicts.
 
-**Migrations get possible.** Moving off Workflow Rules and Process Builder, restructuring Flows, or preparing for AI features all start with knowing what you have.
+**Migrations get possible.** [Moving off Workflow Rules and Process Builder](/services/salesforce-flow-migration), restructuring Flows, or preparing for AI features all start with knowing what you have.
 
 **Knowledge stops living in one person's head.** When your admin leaves, the inventory stays.
 

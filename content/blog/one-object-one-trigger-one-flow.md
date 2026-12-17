@@ -54,6 +54,6 @@ A small set of purpose-driven Flows, with clear ordering and descriptions, usual
 
 ## Getting from here to there
 
-If your objects already have a pile of automation, don't try to restructure everything at once. Pick the object that causes the most pain, usually Opportunity, design its target structure, and migrate to it in one planned release. Then move on to the next.
+If your objects already have a pile of automation, don't try to restructure everything at once. Pick the object that causes the most pain, usually Opportunity, design its target structure, and [migrate to it in one planned release](/services/salesforce-flow-migration). Then move on to the next.
 
 The question isn't "how many Flows do we have?" It's "can we explain what happens on save?" If the answer is no, the structure needs work.

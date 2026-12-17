@@ -1,4 +1,7 @@
-{{define "title"}}Fractional Salesforce Architect for Mid-Market Companies | {{.BusinessName}}{{end}}
+{{define "title"}}Fractional Salesforce Architect | {{.BusinessName}}{{end}}
+{{define "head"}}
+  <script type="application/ld+json">{{.JSONLD}}</script>
+{{- end}}
 {{define "content"}}
 <section class="hero">
   <div class="container">
@@ -109,9 +112,10 @@
       <h2>Someone at the table focused only on your interests.</h2>
     </div>
     <div>
-      <p>{{.BusinessName}} is an independent architecture practice. You work directly with me, from the first call through every design review. There’s no handoff to someone more junior once you’ve signed.</p>
-      <p>My background is hands-on: designing data models, automation, and integrations in mid-market orgs, where a small team has to live with every decision. So I favor designs your admins can maintain over ones that only look good on a diagram.</p>
-      <p>I don’t sell implementation hours or licenses. That matters most when a partner is doing the build. They usually know Salesforce better than you do, which makes it hard to judge whether an estimate is fair or a design is sound. I review both on your behalf, before you’re committed to them.</p>
+      <p>I’m {{.OwnerName}}, and {{.BusinessName}} is my independent architecture practice. You work directly with me, from the first call through every design review. There’s no handoff to someone more junior once you’ve signed.</p>
+      <p>I have more than 15 years of experience with Salesforce. My background is hands-on: designing data models, automation, and integrations in mid-market orgs, where a small team has to live with every decision. So I favor designs your admins can maintain over ones that only look good on a diagram.</p>
+      <p>I don’t sell implementation hours or licenses, so I have no stake in making your project bigger.</p>
+      <p class="more-link"><a href="/about">More about me &rarr;</a></p>
     </div>
   </div>
 </section>

@@ -13,7 +13,7 @@ It might be a PE operating partner, your investors, or the owner across the tabl
 
 So the number gets rebuilt in a spreadsheet the night before. A sales leader adjusts it by feel. Finance applies its own haircut. By the time it reaches the board, Salesforce is the starting point for the forecast rather than the source of it.
 
-That's an expensive way to run a CRM. And it's rarely because your reps are careless. Pipeline numbers lose trust for structural reasons, and structural problems have structural fixes.
+That's an expensive way to run a CRM. And it's rarely because your reps are careless. Pipeline numbers lose trust for structural reasons, and structural problems have [structural fixes](/services/salesforce-data-quality).
 
 ## Duplicate and zombie opportunities
 

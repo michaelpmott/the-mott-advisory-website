@@ -9,7 +9,7 @@ topic: tech-debt
 
 Every Salesforce org has them: fields that look unused, but nobody is confident enough to delete. So they stay. Year after year, they pile up, and every layout, report, and change gets a little harder.
 
-The fear is reasonable. Deleting the wrong field can break an integration, stop a Flow, or wipe out data someone needed. But fear isn't a strategy. With a careful process, you can retire unused fields safely and steadily.
+The fear is reasonable. Deleting the wrong field can break an integration, stop a Flow, or wipe out data someone needed. But fear isn't a strategy. With a careful process, you can [retire unused fields safely and steadily](/services/salesforce-technical-debt-cleanup).
 
 ## Step 1: Find the candidates
 

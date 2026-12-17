@@ -41,7 +41,7 @@ h3 { font-size: 1.3rem; }
 
 p { margin: 0 0 1rem; }
 
-a { color: var(--accent); }
+a { color: var(--accent-dark); }
 
 .container {
   width: 100%;
@@ -56,7 +56,7 @@ a { color: var(--accent); }
   letter-spacing: 0.12em;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-dark);
   margin-bottom: 0.75rem;
 }
 
@@ -65,14 +65,16 @@ a { color: var(--accent); }
   display: inline-block;
   padding: 0.85rem 1.5rem;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--accent-dark);
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn:hover { background: var(--navy); border-color: var(--navy); }
+/* The hero is navy too, so the hovered button needs an outline. */
+.hero .btn:hover { border-color: #fff; }
 .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
 .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
 .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
@@ -92,7 +94,7 @@ a { color: var(--accent); }
 .nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 1.5rem;
   height: 68px;
 }
 .brand {
@@ -102,10 +104,16 @@ a { color: var(--accent); }
   color: var(--navy);
   text-decoration: none;
 }
-.nav nav { display: flex; align-items: center; gap: 1.5rem; }
-.nav nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
-.nav nav a:not(.btn):hover { color: var(--accent); }
-@media (max-width: 640px) { .nav nav a:not(.btn) { display: none; } }
+.nav nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
+.nav nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.nav nav a:hover { color: var(--accent-dark); }
+/* On phones the links move to their own row under the brand and button. */
+@media (max-width: 680px) {
+  .nav { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; height: auto; padding-top: 0.6rem; }
+  .nav nav { order: 1; width: 100%; margin: 0; justify-content: space-between; }
+  .nav nav a { padding: 0.6rem 0; }
+}
+@media (max-width: 360px) { .brand { font-size: 1.05rem; } }
 
 /* Hero */
 .hero {
@@ -164,7 +172,7 @@ a { color: var(--accent); }
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15,42,68,0.08); }
-.card-num { display: block; font-weight: 600; color: var(--accent); font-size: 0.85rem; margin-bottom: 0.75rem; }
+.card-num { display: block; font-weight: 600; color: var(--accent-dark); font-size: 0.85rem; margin-bottom: 0.75rem; }
 /* The title link covers the whole card, so all of it is clickable. */
 .card h3 a::after { content: ""; position: absolute; inset: 0; }
 .card p { color: var(--muted); margin: 0; }
@@ -183,7 +191,7 @@ a { color: var(--accent); }
 }
 .phase:nth-child(2) { border-top-color: var(--navy); }
 .phase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 1rem; }
-.phase-label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.phase-label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; font-weight: 600; color: var(--accent-dark); }
 .phase-timing { font-size: 0.85rem; color: var(--muted); background: var(--bg-soft); padding: 0.2rem 0.7rem; border-radius: 999px; }
 .phase ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
 .phase li { margin-bottom: 0.6rem; }
@@ -210,7 +218,7 @@ a { color: var(--accent); }
 .post-summary h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
 .post-summary .draft-badge { margin-bottom: 0.4rem; }
 .post-summary h2 a { color: var(--navy); text-decoration: none; }
-.post-summary h2 a:hover { color: var(--accent); }
+.post-summary h2 a:hover { color: var(--accent-dark); }
 .post-summary p { color: var(--muted); margin: 0; }
 .empty { color: var(--muted); }
 
@@ -245,14 +253,15 @@ a { color: var(--accent); }
 .related .post-summary:last-child { border-bottom: 0; }
 .post-summary h3 { margin: 0 0 0.4rem; }
 .post-summary h3 a, .card h3 a { color: var(--navy); text-decoration: none; }
-.post-summary h3 a:hover, .card:hover h3 a { color: var(--accent); }
+.post-summary h3 a:hover, .card:hover h3 a { color: var(--accent-dark); }
 
 /* Recent writing on the home page */
 .recent-posts { padding: var(--section-y) 0; background: var(--bg-soft); }
 .recent-posts .card-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .more-link { margin: 2rem 0 0; font-weight: 500; }
-.more-link a { color: var(--accent); text-decoration: none; }
-.more-link a:hover { color: var(--accent-dark); }
+.about .more-link { margin-top: 1.25rem; }
+.more-link a { color: var(--accent-dark); text-decoration: none; }
+.more-link a:hover { color: var(--navy); }
 
 /* Footer contact links */
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
@@ -299,6 +308,7 @@ a { color: var(--accent); }
 
 /* In-page headings clear the sticky header when linked to */
 section[id] { scroll-margin-top: 68px; }
+@media (max-width: 680px) { section[id] { scroll-margin-top: 100px; } }
 
 /* Service pages */
 .service-intro { padding: 2rem 0 var(--section-y); font-size: 1.075rem; }

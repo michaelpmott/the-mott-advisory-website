@@ -88,14 +88,31 @@ func TestMetaTags(t *testing.T) {
 	for _, want := range []string{
 		`<link rel="canonical" href="https://example.com/">`,
 		`<meta property="og:type" content="website">`,
-		`<meta property="og:title" content="Fractional Salesforce Architect for Mid-Market Companies | The Mott Advisory">`,
+		`<meta property="og:title" content="Fractional Salesforce Architect | The Mott Advisory">`,
 		`<link rel="icon" href="/static/favicon.svg"`,
 		`href="mailto:hi@example.com"`,
 		`href="https://linkedin.example/in/me"`,
+		`<meta property="og:image" content="https://example.com/static/og-image.png">`,
+		`<meta name="twitter:card" content="summary_large_image">`,
 		`Recent writing`,
+		`I’m Michael Mott`,
+		`"@type":"WebSite"`,
+		`"@type":"ProfessionalService"`,
 	} {
 		if !strings.Contains(home, want) {
 			t.Errorf("home missing %q", want)
+		}
+	}
+
+	about := get("/about")
+	for _, want := range []string{
+		`<link rel="canonical" href="https://example.com/about">`,
+		`<h1>I’m Michael, an independent Salesforce architect.</h1>`,
+		`"@type":"ProfilePage"`,
+		`"sameAs":"https://linkedin.example/in/me"`,
+	} {
+		if !strings.Contains(about, want) {
+			t.Errorf("about missing %q", want)
 		}
 	}
 
@@ -105,9 +122,14 @@ func TestMetaTags(t *testing.T) {
 		`<meta property="og:type" content="article">`,
 		`<script type="application/ld+json">`,
 		`"@type":"BlogPosting"`,
+		`"@type":"BreadcrumbList"`,
 		`"url":"https://example.com/blog/the-automation-inventory"`,
 		`min read`,
+		`<meta property="og:image" content="https://example.com/static/og-image.png">`,
+		`<meta name="twitter:card" content="summary_large_image">`,
 		`Keep reading`,
+		`By <a href="/about">Michael Mott</a>`,
+		`"@type":"Person","name":"Michael Mott"`,
 	} {
 		if !strings.Contains(post, want) {
 			t.Errorf("post missing %q", want)

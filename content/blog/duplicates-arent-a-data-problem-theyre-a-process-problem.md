@@ -60,4 +60,4 @@ Once new duplicates are under control, merging the existing ones actually sticks
 
 Track the number of new duplicates created each week. When the processes are fixed, that number should drop sharply and stay down. If it creeps back up, something upstream has changed, often a new integration or import.
 
-Clean data doesn't come from one heroic cleanup. It comes from processes that don't create the mess in the first place.
+[Clean data](/services/salesforce-data-quality) doesn't come from one heroic cleanup. It comes from processes that don't create the mess in the first place.

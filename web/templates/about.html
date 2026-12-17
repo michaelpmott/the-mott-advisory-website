@@ -1,0 +1,71 @@
+{{define "title"}}{{pageTitle (printf "About %s, Fractional Salesforce Architect" .OwnerName) .BusinessName}}{{end}}
+{{define "description"}}{{.OwnerName}} is an independent architect with more than 15 years of Salesforce experience, helping mid-market companies plan and govern their orgs.{{end}}
+{{define "head"}}
+  <script type="application/ld+json">{{.JSONLD}}</script>
+{{- end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container narrow">
+    <p class="eyebrow">About</p>
+    <h1>I’m Michael, an independent Salesforce architect.</h1>
+  </div>
+</section>
+
+<section class="service-intro">
+  <div class="container narrow">
+    <p>My career in technology started well before Salesforce. I’ve now worked with the platform for more than 15 years, from hands-on building to leading projects. Much of that was in professional services, working with both mid-market companies and large enterprises.</p>
+    <p>That mix shapes how I work. I’ve seen what holds up at enterprise scale, and what a small team can realistically maintain. I favor designs your admins can live with over ones that only look good on a diagram.</p>
+    <p>{{.BusinessName}} is my independent practice. I give mid-market companies senior architectural judgment without a full-time hire: a clear read on where the org stands, a roadmap in a sensible order, and steady oversight while your team or partner does the build.</p>
+    <a class="btn" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+  </div>
+</section>
+
+<section class="service-section soft">
+  <div class="container split">
+    <h2>How I work.</h2>
+    <ol class="steps">
+      <li><h3>Listen first</h3><p>Before I look at configuration, I talk to the people who depend on it: leadership, users, and the admin who keeps it running.</p></li>
+      <li><h3>Rank by business impact</h3><p>Not every problem is worth fixing. I start with what slows releases, distorts reports, or puts revenue processes at risk.</p></li>
+      <li><h3>Design for the team you have</h3><p>A design only works if your people can run it. I choose what they can maintain, and coach your admins along the way.</p></li>
+      <li><h3>Say it plainly</h3><p>Leadership gets clear, jargon-free updates, including the findings nobody was hoping for.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="service-section">
+  <div class="container split">
+    <div>
+      <h2>Someone at the table focused only on your interests.</h2>
+    </div>
+    <div>
+      <p>You work directly with me, from the first call through every design review. There’s no handoff to someone more junior once you’ve signed.</p>
+      <p>I don’t sell implementation hours or licenses. That matters most when a partner is doing the build. They usually know Salesforce better than you do, which makes it hard to judge whether an estimate is fair or a design is sound. I review both before you’re committed to them.</p>
+      <p>I’ve worked on the partner side, so I know how these projects get scoped, staffed, and sold. Now I use that on your behalf.</p>
+      <p>And if you don’t need me, I’ll tell you. If you already have an architect on staff, you probably don’t.</p>
+    </div>
+  </div>
+</section>
+
+{{with .RecentPosts}}
+<section class="related">
+  <div class="container narrow">
+    <h2>Recent writing</h2>
+    {{range .}}
+    <article class="post-summary">
+      <h3><a href="/blog/{{.Slug}}">{{.Title}}</a></h3>
+      {{with .Description}}<p>{{.}}</p>{{end}}
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="contact">
+  <div class="container contact-inner">
+    <h2>Talk it through with me.</h2>
+    <p>Book a free 30-minute call. You’ll get an honest read on the risks in your org, even if I’m not the right fit.</p>
+    <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+    {{with .LinkedInURL}}<a class="next-step" href="{{.}}" target="_blank" rel="noopener">Find me on LinkedIn &rarr;</a>{{end}}
+  </div>
+</section>
+{{end}}

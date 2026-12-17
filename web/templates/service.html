@@ -1,5 +1,8 @@
-{{define "title"}}{{.Service.PageTitle}} | {{.BusinessName}}{{end}}
+{{define "title"}}{{pageTitle .Service.PageTitle .BusinessName}}{{end}}
 {{define "description"}}{{.Service.MetaDescription}}{{end}}
+{{define "head"}}
+  <script type="application/ld+json">{{.JSONLD}}</script>
+{{- end}}
 {{define "content"}}
 <section class="page-header">
   <div class="container narrow">

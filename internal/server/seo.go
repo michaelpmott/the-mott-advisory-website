@@ -32,7 +32,7 @@ type sitemapURL struct {
 	LastMod string `xml:"lastmod,omitempty"`
 }
 
-// handleSitemap lists the home page, the service pages, the blog index, and every loaded post.
+// handleSitemap lists the home and about pages, the service pages, the blog index, and every loaded post.
 // Drafts are only loaded in development, so the live sitemap never lists one.
 func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
 	posts := s.blog.All()
@@ -53,6 +53,7 @@ func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
 	set := urlset{Xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9"}
 	set.URLs = append(set.URLs,
 		sitemapURL{Loc: s.cfg.SiteURL + "/"},
+		sitemapURL{Loc: s.cfg.SiteURL + "/about"},
 		sitemapURL{Loc: s.cfg.SiteURL + "/blog", LastMod: lastmod(newest)},
 	)
 	for _, svc := range content.Services {

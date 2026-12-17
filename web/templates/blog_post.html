@@ -1,4 +1,4 @@
-{{define "title"}}{{.Post.Title}} | {{.BusinessName}}{{end}}
+{{define "title"}}{{pageTitle .Post.Title .BusinessName}}{{end}}
 {{define "description"}}{{with .Post.Description}}{{.}}{{else}}{{.Post.Title}}{{end}}{{end}}
 {{define "ogtype"}}article{{end}}
 {{define "head"}}
@@ -14,6 +14,7 @@
       <p class="eyebrow"><a href="/blog">Blog</a>{{with .Post.Topic.Slug}} · <a href="/blog?topic={{.}}">{{$.Post.Topic.Name}}</a>{{end}}</p>
       <h1>{{.Post.Title}}</h1>
       <p class="post-meta">
+        By <a href="/about">{{.OwnerName}}</a> ·
         <time datetime="{{iso .Post.Created}}">{{date .Post.Created}}</time>
         {{- if .Post.Updated.After .Post.Created}} · Updated <time datetime="{{iso .Post.Updated}}">{{date .Post.Updated}}</time>{{end}}
         · {{.Post.ReadingMinutes}} min read

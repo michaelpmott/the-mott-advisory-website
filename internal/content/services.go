@@ -81,7 +81,7 @@ var Services = []Service{
 		Slug:            "salesforce-flow-migration",
 		Title:           "Flow Modernization",
 		Description:     "Move off Workflow Rules and Process Builder with a migration plan that doesn’t break the processes your teams depend on.",
-		PageTitle:       "Salesforce Flow Migration from Workflow Rules and Process Builder",
+		PageTitle:       "Salesforce Flow Migration: Workflow Rules & Process Builder",
 		MetaDescription: "Plan a Salesforce Flow migration from Workflow Rules and Process Builder that simplifies your automation and protects the processes revenue depends on.",
 		Heading:         "Salesforce Flow migration that fixes the design, not just the tool.",
 		Intro: []string{

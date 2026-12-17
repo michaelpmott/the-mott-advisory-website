@@ -1,4 +1,4 @@
-{{define "title"}}Blog{{with .Active.Name}}: {{.}}{{end}} | {{.BusinessName}}{{end}}
+{{define "title"}}{{with .Active.Name}}{{.}}: {{end}}Salesforce Architecture Blog | {{.BusinessName}}{{end}}
 {{define "description"}}{{with .Active.Name}}Posts on {{.}} from {{$.BusinessName}}{{else}}Notes on Salesforce architecture, governance, and keeping orgs healthy from {{.BusinessName}}{{end}}.{{end}}
 {{define "content"}}
 <section class="page-header">

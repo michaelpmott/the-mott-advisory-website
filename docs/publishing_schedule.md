@@ -24,15 +24,15 @@ has to go live after the posts it links to, or on the same day.
 
 - [X] **Why your board doesn't believe your pipeline number**  
   `why-your-board-doesnt-believe-your-pipeline-number` · leadership.
-- [ ] **Workflow Rules and Process Builder are retired. Now what?**  
+- [X] **Workflow Rules and Process Builder are retired. Now what?**  
   `workflow-rules-and-process-builder-are-retired` · automation.
 
 ### Week 2
 
 - [ ] **Sales and finance should agree on one number. Here's why they don't.**  
   `sales-and-finance-should-agree-on-one-number` · data. Needs week 1's pipeline post to be live first.
-- [ ] **When Flow is the wrong answer**  
-  `when-flow-is-the-wrong-answer` · automation.
+- [ ] **What to expect from a Salesforce architecture review**  
+  `what-to-expect-from-an-architecture-review` · buying.
 
 ### Week 3
 
@@ -45,10 +45,10 @@ has to go live after the posts it links to, or on the same day.
 
 ### Week 4
 
-- [ ] **Who should be allowed to build in production?**  
-  `who-should-be-allowed-to-build-in-production` · governance. Needs week 3's release post to be live first.
-- [ ] **Why "the data is wrong sometimes" is almost always an automation problem**  
-  `why-the-data-is-wrong-sometimes-is-an-automation-problem` · automation.
+- [ ] **Questions to ask before hiring a Salesforce partner for a big project**  
+  `questions-to-ask-before-hiring-a-salesforce-partner` · buying.
+- [ ] **Fractional, full-time, or consultancy: choosing Salesforce leadership at your stage**  
+  `fractional-full-time-or-consultancy` · buying. Needs the partner questions post above to be live first, or the same day.
 
 ### Week 5
 
@@ -70,8 +70,8 @@ has to go live after the posts it links to, or on the same day.
 
 - [ ] **Your org is a museum of past reorgs**  
   `your-org-is-a-museum-of-past-reorgs` · tech-debt. Needs week 6's page layouts post to be live first.
-- [ ] **What to expect from a Salesforce architecture review**  
-  `what-to-expect-from-an-architecture-review` · buying.
+- [ ] **When Flow is the wrong answer**  
+  `when-flow-is-the-wrong-answer` · automation.
 
 ### Week 8
 
@@ -85,14 +85,14 @@ has to go live after the posts it links to, or on the same day.
 ### Week 9
 
 - [ ] **What a healthy Salesforce org looks like: a one-page scorecard**  
-  `what-a-healthy-salesforce-org-looks-like` · leadership. Needs week 7's architecture review post to be live first.
-- [ ] **Questions to ask before hiring a Salesforce partner for a big project**  
-  `questions-to-ask-before-hiring-a-salesforce-partner` · buying.
+  `what-a-healthy-salesforce-org-looks-like` · leadership. Needs week 2's architecture review post to be live first.
+- [ ] **Who should be allowed to build in production?**  
+  `who-should-be-allowed-to-build-in-production` · governance. Needs week 3's release post to be live first.
 
 ### Week 10
 
-- [ ] **Fractional, full-time, or consultancy: choosing Salesforce leadership at your stage**  
-  `fractional-full-time-or-consultancy` · buying. Needs week 9's partner questions post to be live first.
+- [ ] **Why "the data is wrong sometimes" is almost always an automation problem**  
+  `why-the-data-is-wrong-sometimes-is-an-automation-problem` · automation.
 - [ ] Open slot for a new post, such as idea #27 (merging orgs after an acquisition).
 
 ## If you reorder

@@ -54,4 +54,4 @@ Monitor Flow error emails and check key fields on newly created and updated reco
 
 A well-run migration leaves you with fewer, clearer automations, each with a description and an owner. Saves are faster, errors are easier to trace, and the next change is easier to make.
 
-If your org has dozens of legacy rules on critical objects, a migration plan built around your revenue processes is one of the most valuable pieces of work you can do this year.
+If your org has dozens of legacy rules on critical objects, [a migration plan built around your revenue processes](/services/salesforce-flow-migration) is one of the most valuable pieces of work you can do this year.

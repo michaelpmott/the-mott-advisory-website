@@ -83,6 +83,7 @@ func TestHeadAndStaticFiles(t *testing.T) {
 		{http.MethodHead, "/", http.StatusOK},
 		{http.MethodHead, "/blog", http.StatusOK},
 		{http.MethodGet, "/static/css/style.css", http.StatusOK},
+		{http.MethodGet, "/static/og-image.png", http.StatusOK},
 		{http.MethodGet, "/static/css/", http.StatusNotFound},
 		{http.MethodGet, "/static/", http.StatusNotFound},
 	}

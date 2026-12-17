@@ -40,9 +40,12 @@ var Cases = []Case{}
 // Site is the data every page's layout needs.
 type Site struct {
 	BusinessName string
-	Tagline      string
-	BookingURL   string
-	Year         int
+	// OwnerName is the person behind the business, named on the home and about pages
+	// and as the author of every blog post.
+	OwnerName  string
+	Tagline    string
+	BookingURL string
+	Year       int
 	// SiteURL is the public origin, without a trailing slash.
 	SiteURL string
 	// CanonicalURL is this page's absolute URL. Empty leaves out the
@@ -63,6 +66,7 @@ type Site struct {
 func NewSite(bookingURL, gtmID string) Site {
 	return Site{
 		BusinessName: "The Mott Advisory",
+		OwnerName:    "Michael Mott",
 		Tagline:      "Fractional Salesforce Architecture",
 		BookingURL:   bookingURL,
 		Year:         time.Now().Year(),
@@ -109,7 +113,7 @@ func Home(site Site, recent []PostLink) Page {
 			{"Your team stays in the driver’s seat", "Your admins, developers, or SI partner keep doing the build. I set direction and keep the work in the right order. If a partner is building, I review the SOW, check designs before they’re built, and make sure what’s delivered fits your org."},
 		},
 		Proof: []Item{
-			{"Hands-on architect", "Data models, automation, and integrations in mid-market orgs."},
+			{"15+ years with Salesforce", "Hands-on with data models, automation, and integrations in mid-market orgs."},
 			{"A steady rhythm", "Design reviews every two weeks, and a leadership update every month."},
 			{"Independent", "No build hours or licenses to sell you."},
 		},

@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"time"
+	"unicode/utf8"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -22,7 +23,7 @@ import (
 
 // pages are the templates rendered inside layout.html. Each defines its own
 // "content" block, so each gets its own template set.
-var pages = []string{"index.html", "blog_index.html", "blog_post.html", "service.html", "not_found.html"}
+var pages = []string{"index.html", "blog_index.html", "blog_post.html", "service.html", "about.html", "not_found.html"}
 
 type Server struct {
 	cfg   config.Config
@@ -43,13 +44,29 @@ type blogPostData struct {
 	content.Site
 	Post    blog.Post
 	Related []blog.Post
-	// JSONLD is the post's schema.org BlogPosting, rendered as JSON.
+	// JSONLD is the post's schema.org BlogPosting and breadcrumbs, rendered
+	// as JSON.
+	JSONLD []map[string]any
+}
+
+type homeData struct {
+	content.Page
+	// JSONLD describes the site and the business, rendered as JSON.
+	JSONLD []map[string]any
+}
+
+type aboutData struct {
+	content.Site
+	RecentPosts []content.PostLink
+	// JSONLD is a schema.org ProfilePage about the owner, rendered as JSON.
 	JSONLD map[string]any
 }
 
 type serviceData struct {
 	content.Site
 	Service content.Service
+	// JSONLD describes the service and its breadcrumbs, rendered as JSON.
+	JSONLD []map[string]any
 	// Posts are published posts on the service's topic.
 	Posts []blog.Post
 }
@@ -73,6 +90,7 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
 	r.Use(securityHeaders(!cfg.Development()))
+	r.Use(canonicalURLs(cfg.SiteURL))
 	r.Use(middleware.GetHead)
 	r.Use(middleware.Compress(5))
 	if cfg.Development() {
@@ -81,6 +99,7 @@ func New(cfg config.Config) (http.Handler, error) {
 	}
 
 	r.Get("/", s.handleHome)
+	r.Get("/about", s.handleAbout)
 	r.Get("/blog", s.handleBlogIndex)
 	r.Get("/blog/{slug}", s.handleBlogPost)
 	r.Get("/services/{slug}", s.handleService)
@@ -93,11 +112,23 @@ func New(cfg config.Config) (http.Handler, error) {
 	return r, nil
 }
 
+// maxTitle is about how many characters of a title search results show.
+const maxTitle = 60
+
+// pageTitle adds the business name to a page's title if there's room for it.
+func pageTitle(title, business string) string {
+	if full := title + " | " + business; utf8.RuneCountInString(full) <= maxTitle {
+		return full
+	}
+	return title
+}
+
 func parsePages() (map[string]*template.Template, error) {
 	funcs := template.FuncMap{
-		"inc":  func(i int) int { return i + 1 },
-		"date": func(t time.Time) string { return t.Format("January 2, 2006") },
-		"iso":  func(t time.Time) string { return t.Format(time.DateOnly) },
+		"pageTitle": pageTitle,
+		"inc":       func(i int) int { return i + 1 },
+		"date":      func(t time.Time) string { return t.Format("January 2, 2006") },
+		"iso":       func(t time.Time) string { return t.Format(time.DateOnly) },
 	}
 	base, err := template.New("").Funcs(funcs).ParseFS(web.TemplateFS, "templates/layout.html")
 	if err != nil {
@@ -138,6 +169,24 @@ func (s *Server) site(r *http.Request) content.Site {
 }
 
 func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
+	site := s.site(r)
+	s.render(w, http.StatusOK, "index.html", homeData{
+		Page:   content.Home(site, s.recentPosts()),
+		JSONLD: homeJSONLD(site),
+	})
+}
+
+func (s *Server) handleAbout(w http.ResponseWriter, r *http.Request) {
+	site := s.site(r)
+	s.render(w, http.StatusOK, "about.html", aboutData{
+		Site:        site,
+		RecentPosts: s.recentPosts(),
+		JSONLD:      aboutJSONLD(site),
+	})
+}
+
+// recentPosts returns links to the three newest posts.
+func (s *Server) recentPosts() []content.PostLink {
 	var recent []content.PostLink
 	for _, p := range s.blog.All() {
 		if len(recent) == 3 {
@@ -145,7 +194,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 		}
 		recent = append(recent, content.PostLink{Slug: p.Slug, Title: p.Title, Description: p.Description})
 	}
-	s.render(w, http.StatusOK, "index.html", content.Home(s.site(r), recent))
+	return recent
 }
 
 func (s *Server) handleBlogIndex(w http.ResponseWriter, r *http.Request) {
@@ -188,7 +237,8 @@ func (s *Server) handleService(w http.ResponseWriter, r *http.Request) {
 		s.handleNotFound(w, r)
 		return
 	}
-	data := serviceData{Site: s.site(r), Service: svc}
+	site := s.site(r)
+	data := serviceData{Site: site, Service: svc, JSONLD: serviceJSONLD(site, svc)}
 	if svc.Topic != "" {
 		posts := s.blog.ByTopic(svc.Topic)
 		data.Posts = posts[:min(3, len(posts))]
@@ -200,26 +250,6 @@ func (s *Server) handleNotFound(w http.ResponseWriter, r *http.Request) {
 	site := s.site(r)
 	site.CanonicalURL = ""
 	s.render(w, http.StatusNotFound, "not_found.html", site)
-}
-
-// postJSONLD describes a post for search engines as a schema.org BlogPosting.
-func postJSONLD(site content.Site, post blog.Post) map[string]any {
-	org := map[string]any{"@type": "Organization", "name": site.BusinessName, "url": site.SiteURL + "/"}
-	ld := map[string]any{
-		"@context":         "https://schema.org",
-		"@type":            "BlogPosting",
-		"headline":         post.Title,
-		"datePublished":    post.Created.Format(time.DateOnly),
-		"dateModified":     post.Updated.Format(time.DateOnly),
-		"url":              site.CanonicalURL,
-		"mainEntityOfPage": site.CanonicalURL,
-		"author":           org,
-		"publisher":        org,
-	}
-	if post.Description != "" {
-		ld["description"] = post.Description
-	}
-	return ld
 }
 
 // noIndex keeps search engines away from a development site showing drafts.

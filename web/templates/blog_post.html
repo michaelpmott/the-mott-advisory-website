@@ -42,8 +42,9 @@
 <section class="contact">
   <div class="container contact-inner">
     <h2>{{with .Post.CTAHeading}}{{.}}{{else}}Want to talk about your org?{{end}}</h2>
-    <p>{{with .Post.Topic.CTAText}}{{.}}{{else}}Book a short call and get an honest read on where the risks are.{{end}}</p>
+    <p>{{with .Post.Topic.CTAText}}{{.}}{{else}}Book a free 30-minute call and get an honest read on where the risks are.{{end}}</p>
     <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+    {{with .Post.Topic.NextURL}}<a class="next-step" href="{{.}}">{{$.Post.Topic.NextLabel}} &rarr;</a>{{end}}
   </div>
 </section>
 {{end}}

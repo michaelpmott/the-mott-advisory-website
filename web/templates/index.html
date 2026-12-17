@@ -2,9 +2,8 @@
 {{define "content"}}
 <section class="hero">
   <div class="container">
-    <p class="eyebrow">{{.Tagline}} for Mid-Market Companies</p>
-    <h1>Make Salesforce something your business can rely on again.</h1>
-    <p class="lede">{{.BusinessName}} gives growing companies senior Salesforce leadership: an honest look at what’s holding your org back, a practical plan to fix it, and someone accountable for keeping it healthy.</p>
+    <h1>{{.Tagline}} for <span class="nowrap">Mid-Market</span> Companies</h1>
+    <p class="lede">Make Salesforce something leadership and revenue teams can rely on. Get senior architectural judgment, a sequenced roadmap, and steady oversight, without hiring a $200k+ full-time architect or sidelining your current team.</p>
     <div class="hero-actions">
       <a class="btn" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
       <a class="btn btn-ghost" href="#services">See how I help</a>
@@ -37,6 +36,9 @@
       </article>
       {{end}}
     </div>
+    <ul class="proof-strip">
+      {{range .Proof}}<li><strong>{{.Title}}</strong> {{.Description}}</li>{{end}}
+    </ul>
   </div>
 </section>
 
@@ -48,7 +50,7 @@
       {{range $i, $s := .Services}}
       <article class="card">
         <span class="card-num">0{{inc $i}}</span>
-        <h3>{{$s.Title}}</h3>
+        <h3><a href="{{$s.Path}}">{{$s.Title}}</a></h3>
         <p>{{$s.Description}}</p>
       </article>
       {{end}}
@@ -72,9 +74,55 @@
         <ul>
           {{range .Points}}<li>{{.}}</li>{{end}}
         </ul>
+        <p class="phase-cadence"><strong>{{.CadenceLabel}}:</strong> {{.Cadence}}</p>
       </article>
       {{end}}
     </div>
+  </div>
+</section>
+
+{{with .Cases}}
+<section id="results" class="cases">
+  <div class="container">
+    <p class="eyebrow">Client work</p>
+    <h2>What changed, and how.</h2>
+    <div class="case-grid">
+      {{range .}}
+      <article class="case">
+        <h3>{{.Title}}</h3>
+        <dl>
+          <dt>Problem</dt><dd>{{.Problem}}</dd>
+          <dt>Architecture move</dt><dd>{{.Move}}</dd>
+          <dt>Outcome</dt><dd>{{.Outcome}}</dd>
+        </dl>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+<section id="about" class="about">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Someone at the table focused only on your interests.</h2>
+    </div>
+    <div>
+      <p>{{.BusinessName}} is an independent architecture practice. You work directly with me, from the first call through every design review. There’s no handoff to someone more junior once you’ve signed.</p>
+      <p>My background is hands-on: designing data models, automation, and integrations in mid-market orgs, where a small team has to live with every decision. So I favor designs your admins can maintain over ones that only look good on a diagram.</p>
+      <p>I don’t sell implementation hours or licenses. That matters most when a partner is doing the build. They usually know Salesforce better than you do, which makes it hard to judge whether an estimate is fair or a design is sound. I review both on your behalf, before you’re committed to them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Common questions</p>
+      <h2>Before you book.</h2>
+    </div>
+    <div>{{template "faq-list" .FAQ}}</div>
   </div>
 </section>
 
@@ -99,7 +147,7 @@
 <section id="contact" class="contact">
   <div class="container contact-inner">
     <h2>Book a discovery call.</h2>
-    <p>A short call to talk through what’s happening in your org. You’ll get an honest read on where the risks are and whether a fractional architect is the right fit.</p>
+    <p>A free 30-minute call to review your current setup, your team’s capacity, and whether a roadmap makes sense. You’ll get an honest read on the risks, even if I’m not the right fit.</p>
     <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
   </div>
 </section>

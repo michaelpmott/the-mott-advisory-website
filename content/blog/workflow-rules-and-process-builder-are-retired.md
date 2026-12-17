@@ -1,9 +1,9 @@
 ---
 title: Workflow Rules and Process Builder are retired. Now what?
-created: 2026-12-03
-updated: 2026-12-03
+created: 2026-12-17
+updated: 2026-12-17
 description: Legacy automation is out of support, but most orgs still depend on it. Here's a migration plan that doesn't break the processes revenue relies on.
-draft: true
+draft: false
 topic: automation
 ---
 

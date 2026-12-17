@@ -1,0 +1,76 @@
+{{define "title"}}{{.Service.PageTitle}} | {{.BusinessName}}{{end}}
+{{define "description"}}{{.Service.MetaDescription}}{{end}}
+{{define "content"}}
+<section class="page-header">
+  <div class="container narrow">
+    <p class="eyebrow"><a href="/#services">Services</a> · {{.Service.Title}}</p>
+    <h1>{{.Service.Heading}}</h1>
+  </div>
+</section>
+
+<section class="service-intro">
+  <div class="container narrow">
+    {{range .Service.Intro}}<p>{{.}}</p>{{end}}
+    <a class="btn" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+  </div>
+</section>
+
+<section class="service-section soft">
+  <div class="container split">
+    <h2>Signs you need this.</h2>
+    <ul class="symptom-list">
+      {{range .Service.Signs}}<li>{{.}}</li>{{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="service-section">
+  <div class="container split">
+    <h2>How the work goes.</h2>
+    <ol class="steps">
+      {{range .Service.Steps}}<li><h3>{{.Title}}</h3><p>{{.Description}}</p></li>{{end}}
+    </ol>
+  </div>
+</section>
+
+<section class="service-section soft">
+  <div class="container split">
+    <div>
+      <h2>What you end up with.</h2>
+      <p class="section-intro">It starts with a review and a roadmap, then ongoing oversight while your team or partner builds. <a href="/#approach">See how an engagement works</a>.</p>
+    </div>
+    <ul class="symptom-list">
+      {{range .Service.Outcomes}}<li>{{.}}</li>{{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container split">
+    <h2>Common questions.</h2>
+    <div>{{template "faq-list" .Service.FAQ}}</div>
+  </div>
+</section>
+
+{{with .Posts}}
+<section class="related">
+  <div class="container narrow">
+    <h2>Related reading</h2>
+    {{range .}}
+    <article class="post-summary">
+      <h3><a href="/blog/{{.Slug}}">{{.Title}}</a></h3>
+      {{with .Description}}<p>{{.}}</p>{{end}}
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="contact">
+  <div class="container contact-inner">
+    <h2>Talk it through first.</h2>
+    <p>Book a free 30-minute call to review your current setup, your team’s capacity, and whether a roadmap makes sense.</p>
+    <a class="btn btn-light" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a discovery call</a>
+  </div>
+</section>
+{{end}}

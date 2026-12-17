@@ -22,7 +22,7 @@ import (
 
 // pages are the templates rendered inside layout.html. Each defines its own
 // "content" block, so each gets its own template set.
-var pages = []string{"index.html", "blog_index.html", "blog_post.html", "not_found.html"}
+var pages = []string{"index.html", "blog_index.html", "blog_post.html", "service.html", "not_found.html"}
 
 type Server struct {
 	cfg   config.Config
@@ -45,6 +45,13 @@ type blogPostData struct {
 	Related []blog.Post
 	// JSONLD is the post's schema.org BlogPosting, rendered as JSON.
 	JSONLD map[string]any
+}
+
+type serviceData struct {
+	content.Site
+	Service content.Service
+	// Posts are published posts on the service's topic.
+	Posts []blog.Post
 }
 
 // New parses templates, loads blog posts, and returns the site's HTTP handler.
@@ -76,6 +83,7 @@ func New(cfg config.Config) (http.Handler, error) {
 	r.Get("/", s.handleHome)
 	r.Get("/blog", s.handleBlogIndex)
 	r.Get("/blog/{slug}", s.handleBlogPost)
+	r.Get("/services/{slug}", s.handleService)
 	r.Get("/healthz", handleHealth)
 	r.Get("/robots.txt", s.handleRobots)
 	r.Get("/sitemap.xml", s.handleSitemap)
@@ -172,6 +180,20 @@ func (s *Server) handleBlogPost(w http.ResponseWriter, r *http.Request) {
 		Related: s.blog.Related(post.Slug, 3),
 		JSONLD:  postJSONLD(site, post),
 	})
+}
+
+func (s *Server) handleService(w http.ResponseWriter, r *http.Request) {
+	svc, ok := content.ServiceBySlug(chi.URLParam(r, "slug"))
+	if !ok {
+		s.handleNotFound(w, r)
+		return
+	}
+	data := serviceData{Site: s.site(r), Service: svc}
+	if svc.Topic != "" {
+		posts := s.blog.ByTopic(svc.Topic)
+		data.Posts = posts[:min(3, len(posts))]
+	}
+	s.render(w, http.StatusOK, "service.html", data)
 }
 
 func (s *Server) handleNotFound(w http.ResponseWriter, r *http.Request) {

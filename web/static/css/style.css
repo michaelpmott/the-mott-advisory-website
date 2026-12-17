@@ -156,6 +156,7 @@ a { color: var(--accent); }
 @media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
 .card {
+  position: relative;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -164,6 +165,8 @@ a { color: var(--accent); }
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15,42,68,0.08); }
 .card-num { display: block; font-weight: 600; color: var(--accent); font-size: 0.85rem; margin-bottom: 0.75rem; }
+/* The title link covers the whole card, so all of it is clickable. */
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
 .card p { color: var(--muted); margin: 0; }
 
 /* Approach */
@@ -241,8 +244,8 @@ a { color: var(--accent); }
 .related h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
 .related .post-summary:last-child { border-bottom: 0; }
 .post-summary h3 { margin: 0 0 0.4rem; }
-.post-summary h3 a, .recent-posts .card h3 a { color: var(--navy); text-decoration: none; }
-.post-summary h3 a:hover, .recent-posts .card h3 a:hover { color: var(--accent); }
+.post-summary h3 a, .card h3 a { color: var(--navy); text-decoration: none; }
+.post-summary h3 a:hover, .card:hover h3 a { color: var(--accent); }
 
 /* Recent writing on the home page */
 .recent-posts { padding: var(--section-y) 0; background: var(--bg-soft); }
@@ -264,3 +267,52 @@ a { color: var(--accent); }
 .topic-filter a { font-size: 0.85rem; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--line); padding: 0.25rem 0.8rem; border-radius: 999px; text-decoration: none; }
 .topic-filter a:hover { color: var(--navy); border-color: var(--accent); }
 .topic-filter a.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* Credibility points under "Why fractional" */
+.proof-strip { list-style: none; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 1rem 2rem; color: var(--muted); }
+@media (min-width: 860px) { .proof-strip { grid-template-columns: repeat(3, 1fr); } }
+.proof-strip strong { display: block; color: var(--navy); }
+
+.phase .phase-cadence { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+
+/* Client stories */
+.cases { padding: var(--section-y) 0; border-top: 1px solid var(--line); }
+.case-grid { display: grid; gap: 1.5rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.case { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+.case dl { margin: 0; }
+.case dt { font-size: 0.85rem; font-weight: 600; color: var(--accent-dark); }
+.case dd { margin: 0 0 1rem; color: var(--muted); }
+.case dd:last-child { margin-bottom: 0; }
+
+/* Heading on the left, text on the right */
+.split { display: grid; gap: 1.5rem; }
+.split > div > :last-child { margin-bottom: 0; }
+@media (min-width: 860px) { .split { grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; } }
+.about { padding: var(--section-y) 0; background: var(--bg-soft); }
+.faq { padding: var(--section-y) 0; }
+
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:first-child { border-top: 1px solid var(--line); }
+.faq-item summary { padding: 1rem 0; font-weight: 600; color: var(--navy); cursor: pointer; }
+.faq-item summary:hover { color: var(--accent-dark); }
+.faq-item p { color: var(--muted); margin: 0 0 1.25rem; }
+
+/* In-page headings clear the sticky header when linked to */
+section[id] { scroll-margin-top: 68px; }
+
+/* Service pages */
+.service-intro { padding: 2rem 0 var(--section-y); font-size: 1.075rem; }
+.service-intro .btn { margin-top: 0.75rem; }
+.service-section { padding: var(--section-y) 0; }
+.service-section.soft { background: var(--bg-soft); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 1.75rem 3rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 600; font-size: 0.9rem; display: grid; place-items: center; }
+.steps li:last-child { padding-bottom: 0; }
+.steps h3 { margin-bottom: 0.35rem; padding-top: 0.15rem; }
+.steps p { color: var(--muted); margin: 0; }
+
+/* Second, quieter link under a booking button */
+.next-step { margin-top: 1.25rem; color: #fff; }
+
+.nowrap { white-space: nowrap; }

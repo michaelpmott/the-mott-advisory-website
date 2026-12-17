@@ -44,6 +44,7 @@
       <nav>
         <a href="/#services">Services</a>
         <a href="/#approach">Approach</a>
+        <a href="/#about">About</a>
         <a href="/blog">Blog</a>
         <a class="btn btn-small" href="{{.BookingURL}}" target="_blank" rel="noopener">Book a call</a>
       </nav>
@@ -65,3 +66,11 @@
   </footer>
 </body>
 </html>{{end}}
+{{define "faq-list"}}
+{{- range .}}
+<details class="faq-item">
+  <summary>{{.Title}}</summary>
+  <p>{{.Description}}</p>
+</details>
+{{- end}}
+{{end}}

@@ -20,7 +20,7 @@
       <ul>{{range .}}<li><a href="#{{.Name}}">{{.Number}}. {{.Text}}</a></li>{{end}}</ul>
     </div>
     {{end}}
-    <form method="post" action="/scorecard/results">
+    <form method="post" action="/org-health-scorecard/results">
       {{range .Areas}}
       <h2>{{.Title}}</h2>
       {{range $q := .Questions}}

@@ -24,4 +24,4 @@ You don't need to know how Salesforce works to spot a problem. You need to know 
 
 I put these and seven more into a short scorecard for business leaders. You see your score right away, with no sign-up.
 
-Score your org in ten questions: https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=post&utm_campaign=three-questions-about-your-salesforce-org
+Score your org in ten questions: https://themottadvisory.com/org-health-scorecard?utm_source=linkedin&utm_medium=post&utm_campaign=three-questions-about-your-salesforce-org

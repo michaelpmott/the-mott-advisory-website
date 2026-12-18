@@ -55,7 +55,7 @@ func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
 	set.URLs = append(set.URLs,
 		sitemapURL{Loc: s.cfg.SiteURL + "/"},
 		sitemapURL{Loc: s.cfg.SiteURL + "/about"},
-		sitemapURL{Loc: s.cfg.SiteURL + "/scorecard"},
+		sitemapURL{Loc: s.cfg.SiteURL + scorecardPath},
 		sitemapURL{Loc: s.cfg.SiteURL + "/privacy"},
 		sitemapURL{Loc: s.cfg.SiteURL + "/blog", LastMod: lastmod(newest)},
 	)

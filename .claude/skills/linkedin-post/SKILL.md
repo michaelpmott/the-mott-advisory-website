@@ -16,7 +16,7 @@ They aren't part of the site build. `content/content.go` embeds only
   does, use it as the source. If none does, write a standalone post and set
   `source: standalone`.
 - If the user asks for a post about the scorecard, use `source: scorecard`. Its
-  questions are in `internal/content/scorecard.go`. Build the post around one to
+  questions are in `internal/content/org-health-scorecard.go`. Build the post around one to
   three of them that earlier scorecard posts haven't used.
 - If the user gives nothing, list the posts in `content/blog/` that have
   `draft: false`. Leave out any that already appear as `source:` in a file in
@@ -55,7 +55,7 @@ comment counts.
 5. **Optional question.** Only a low-risk question that invites advice, such as
    "What step would you add?" Never one that requires a confession.
 6. **Link.** Use one link per post. For the scorecard:
-   `Score your org in ten questions: https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=post&utm_campaign=<file name without .md>`.
+   `Score your org in ten questions: https://themottadvisory.com/org-health-scorecard?utm_source=linkedin&utm_medium=post&utm_campaign=<file name without .md>`.
    For a blog source:
    `Full write-up: https://themottadvisory.com/blog/<slug>`. Put it at the end
    of the post. Also tell the user they can move it to the first comment

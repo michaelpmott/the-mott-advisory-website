@@ -2,7 +2,7 @@
 {{define "content"}}
 <section class="page-header">
   <div class="container narrow">
-    <p class="eyebrow"><a href="/scorecard">Org health scorecard</a> · Your result</p>
+    <p class="eyebrow"><a href="/org-health-scorecard">Org health scorecard</a> · Your result</p>
     <h1>{{.Result.Points}} out of {{.Result.Max}}: {{.Result.Band.Name}}</h1>
     <p class="section-intro">{{.Result.Band.Summary}}</p>
   </div>
@@ -37,7 +37,7 @@
     <h2>Email me a copy</h2>
     <p id="email-note">I’ll send your results, and I may follow up once personally. No mailing list. <a href="/privacy">How I use your email address</a></p>
     {{with .EmailError}}<p class="form-error" id="email-error" role="alert">{{.}}</p>{{end}}
-    <form class="email-form" method="post" action="/scorecard/email#email-results">
+    <form class="email-form" method="post" action="/org-health-scorecard/email#email-results">
       {{range .Questions}}<input type="hidden" name="{{.Name}}" value="{{.Selected}}">
       {{end}}
       <div class="hp" aria-hidden="true"><label>Leave this blank <input type="text" name="{{.Honeypot}}" tabindex="-1" autocomplete="off"></label></div>

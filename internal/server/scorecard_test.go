@@ -67,7 +67,7 @@ func post(h http.Handler, path string, form url.Values, headers ...string) *http
 
 func TestScorecardPages(t *testing.T) {
 	h := scorecardSite(t, nil)
-	form := serve(t, h, http.MethodGet, "/scorecard")
+	form := serve(t, h, http.MethodGet, "/org-health-scorecard")
 	if form.Code != http.StatusOK || strings.Count(form.Body.String(), "<fieldset") != 10 || strings.Contains(form.Body.String(), " checked") {
 		t.Errorf("scorecard form: status %d, want ten unanswered questions", form.Code)
 	}
@@ -75,15 +75,18 @@ func TestScorecardPages(t *testing.T) {
 		t.Errorf("privacy: status %d", rec.Code)
 	}
 	sitemap := serve(t, h, http.MethodGet, "/sitemap.xml").Body.String()
-	for _, p := range []string{"/scorecard", "/privacy"} {
+	for _, p := range []string{"/org-health-scorecard", "/privacy"} {
 		if !strings.Contains(sitemap, "<loc>https://example.com"+p+"</loc>") {
 			t.Errorf("sitemap missing %s", p)
 		}
 	}
-	for _, p := range []string{"/scorecard/results", "/scorecard/email"} {
-		if rec := serve(t, h, http.MethodGet, p); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/scorecard" {
+	for _, p := range []string{"/org-health-scorecard/results", "/org-health-scorecard/email"} {
+		if rec := serve(t, h, http.MethodGet, p); rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/org-health-scorecard" {
 			t.Errorf("GET %s: status %d to %q", p, rec.Code, rec.Header().Get("Location"))
 		}
+	}
+	if rec := serve(t, h, http.MethodGet, "/scorecard"); rec.Code != http.StatusNotFound {
+		t.Errorf("GET /scorecard: status %d, want 404", rec.Code)
 	}
 	get := liveSite(t)
 	for _, a := range content.Areas {
@@ -96,7 +99,7 @@ func TestScorecardPages(t *testing.T) {
 
 func TestScorecardResults(t *testing.T) {
 	h := scorecardSite(t, nil)
-	rec := post(h, "/scorecard/results", answered("1"))
+	rec := post(h, "/org-health-scorecard/results", answered("1"))
 	body := rec.Body.String()
 	if rec.Code != http.StatusOK || !strings.Contains(body, "10 out of 20: Drifting") || !strings.Contains(body, "https://cal.example/book") {
 		t.Errorf("status %d, want a score and a booking link", rec.Code)
@@ -104,13 +107,13 @@ func TestScorecardResults(t *testing.T) {
 	if rec.Header().Get("X-Robots-Tag") == "" || strings.Contains(body, `rel="canonical"`) {
 		t.Error("results shouldn't be indexed")
 	}
-	if strings.Contains(body, "/scorecard/email") {
+	if strings.Contains(body, "/org-health-scorecard/email") {
 		t.Error("email form should be hidden when email isn't set up")
 	}
-	if rec := post(h, "/scorecard/email", answered("1")); rec.Code != http.StatusNotFound {
+	if rec := post(h, "/org-health-scorecard/email", answered("1")); rec.Code != http.StatusNotFound {
 		t.Errorf("email without a sender: status %d", rec.Code)
 	}
-	if body := post(h, "/scorecard/results", answered("2")).Body.String(); strings.Contains(body, "Where to look first") {
+	if body := post(h, "/org-health-scorecard/results", answered("2")).Body.String(); strings.Contains(body, "Where to look first") {
 		t.Error("a perfect score has no weakest area")
 	}
 }
@@ -120,7 +123,7 @@ func TestScorecardIncomplete(t *testing.T) {
 	form := answered("2")
 	form.Del("q3")
 	form.Set("q7", "99")
-	rec := post(h, "/scorecard/results", form)
+	rec := post(h, "/org-health-scorecard/results", form)
 	body := rec.Body.String()
 	if rec.Code != http.StatusUnprocessableEntity {
 		t.Errorf("status %d", rec.Code)
@@ -144,10 +147,10 @@ func emailForm(addr string) url.Values {
 func TestScorecardEmail(t *testing.T) {
 	mailer := &fakeSender{}
 	h := scorecardSite(t, mailer)
-	if body := post(h, "/scorecard/results", answered("1")).Body.String(); !strings.Contains(body, `action="/scorecard/email#email-results"`) {
+	if body := post(h, "/org-health-scorecard/results", answered("1")).Body.String(); !strings.Contains(body, `action="/org-health-scorecard/email#email-results"`) {
 		t.Fatal("results should offer email")
 	}
-	rec := post(h, "/scorecard/email", emailForm(" you@example.org "), "Sec-Fetch-Site", "same-origin")
+	rec := post(h, "/org-health-scorecard/email", emailForm(" you@example.org "), "Sec-Fetch-Site", "same-origin")
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "on their way") {
 		t.Fatalf("status %d", rec.Code)
 	}
@@ -167,24 +170,24 @@ func TestScorecardEmailRefused(t *testing.T) {
 	mailer := &fakeSender{}
 	h := scorecardSite(t, mailer)
 	for _, addr := range []string{"", "nope", "a@localhost", "a@example.org,b@example.org", "A <a@example.org>", "a@example.org\r\nBcc: b@example.org"} {
-		if rec := post(h, "/scorecard/email", emailForm(addr)); rec.Code != http.StatusUnprocessableEntity {
+		if rec := post(h, "/org-health-scorecard/email", emailForm(addr)); rec.Code != http.StatusUnprocessableEntity {
 			t.Errorf("%q: status %d", addr, rec.Code)
 		}
 	}
-	if rec := post(h, "/scorecard/email", emailForm("a@example.org"), "Sec-Fetch-Site", "cross-site"); rec.Code != http.StatusForbidden {
+	if rec := post(h, "/org-health-scorecard/email", emailForm("a@example.org"), "Sec-Fetch-Site", "cross-site"); rec.Code != http.StatusForbidden {
 		t.Errorf("cross-site: status %d", rec.Code)
 	}
 	bot := emailForm("a@example.org")
 	bot.Set(honeypot, "x")
-	if rec := post(h, "/scorecard/email", bot); rec.Code != http.StatusOK {
+	if rec := post(h, "/org-health-scorecard/email", bot); rec.Code != http.StatusOK {
 		t.Errorf("bot: status %d", rec.Code)
 	}
 	big := emailForm("a@example.org")
 	big.Set("junk", strings.Repeat("x", maxFormBytes))
-	if rec := post(h, "/scorecard/email", big); rec.Code != http.StatusBadRequest {
+	if rec := post(h, "/org-health-scorecard/email", big); rec.Code != http.StatusBadRequest {
 		t.Errorf("oversized: status %d", rec.Code)
 	}
-	if rec := post(h, "/scorecard/email", url.Values{"email": {"a@example.org"}}); rec.Code != http.StatusSeeOther {
+	if rec := post(h, "/org-health-scorecard/email", url.Values{"email": {"a@example.org"}}); rec.Code != http.StatusSeeOther {
 		t.Errorf("no answers: status %d", rec.Code)
 	}
 	if len(mailer.sent) != 0 {
@@ -198,12 +201,12 @@ func TestScorecardEmailFailures(t *testing.T) {
 	defer log.SetOutput(os.Stderr)
 
 	h := scorecardSite(t, &fakeSender{failTo: "you@example.org"})
-	rec := post(h, "/scorecard/email", emailForm("you@example.org"))
+	rec := post(h, "/org-health-scorecard/email", emailForm("you@example.org"))
 	if body := rec.Body.String(); rec.Code != http.StatusInternalServerError || !strings.Contains(body, "10 out of 20") || !strings.Contains(body, `value="you@example.org"`) {
 		t.Errorf("failed send: status %d, want the results and address kept", rec.Code)
 	}
 	h = scorecardSite(t, &fakeSender{failTo: "owner@example.com"})
-	if rec := post(h, "/scorecard/email", emailForm("you@example.org")); rec.Code != http.StatusOK {
+	if rec := post(h, "/org-health-scorecard/email", emailForm("you@example.org")); rec.Code != http.StatusOK {
 		t.Errorf("failed notification: status %d, want the visitor unaffected", rec.Code)
 	}
 	if strings.Contains(logs.String(), "you@example.org") {
@@ -237,7 +240,7 @@ func TestEmailLimit(t *testing.T) {
 	h := scorecardSite(t, &fakeSender{})
 	var rec *httptest.ResponseRecorder
 	for range maxEmailsPerAddress + 1 {
-		rec = post(h, "/scorecard/email", emailForm("you@example.org"))
+		rec = post(h, "/org-health-scorecard/email", emailForm("you@example.org"))
 	}
 	if rec.Code != http.StatusTooManyRequests {
 		t.Errorf("over the limit: status %d", rec.Code)
@@ -255,12 +258,12 @@ func TestPagesLinkToScorecard(t *testing.T) {
 	for _, p := range paths {
 		_, body := get(p)
 		main, _, _ := strings.Cut(body, "</main>")
-		if !strings.Contains(main, `href="/scorecard"`) {
+		if !strings.Contains(main, `href="/org-health-scorecard"`) {
 			t.Errorf("%s doesn't link to the scorecard", p)
 		}
 	}
-	code, body := get("/scorecard?utm_source=linkedin&utm_medium=post")
-	if code != http.StatusOK || !strings.Contains(body, `<link rel="canonical" href="https://example.com/scorecard">`) {
+	code, body := get("/org-health-scorecard?utm_source=linkedin&utm_medium=post")
+	if code != http.StatusOK || !strings.Contains(body, `<link rel="canonical" href="https://example.com/org-health-scorecard">`) {
 		t.Errorf("tagged link: status %d, want the untagged canonical address", code)
 	}
 }
@@ -272,8 +275,8 @@ func TestBadEmailSettingKeepsSiteUp(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	rec := post(h, "/scorecard/results", answered("1"))
-	if rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "/scorecard/email") {
+	rec := post(h, "/org-health-scorecard/results", answered("1"))
+	if rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), "/org-health-scorecard/email") {
 		t.Errorf("status %d, want results without the email form", rec.Code)
 	}
 }

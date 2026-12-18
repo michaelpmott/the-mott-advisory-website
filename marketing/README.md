@@ -65,11 +65,11 @@ sandbox strategy".
 
 ### Promoting the scorecard
 
-Do this once `/scorecard` is live:
+Do this once `/org-health-scorecard` is live:
 
 1. Add it as the first item in your LinkedIn profile's Featured section, with
    this link:
-   `https://themottadvisory.com/scorecard?utm_source=linkedin&utm_medium=profile`
+   `https://themottadvisory.com/org-health-scorecard?utm_source=linkedin&utm_medium=profile`
 2. Publish the launch post,
    `linkedin/three-questions-about-your-salesforce-org.md`, on Tuesday,
    January 5, 2027, once the holidays are over.

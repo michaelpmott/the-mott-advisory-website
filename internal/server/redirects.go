@@ -33,6 +33,6 @@ var legacySlugs = map[string]string{
 
 // movedPosts maps the slugs of posts that became pages to the page's path.
 var movedPosts = map[string]string{
-	"salesforce-health-scorecard":              "/scorecard",
-	"what-a-healthy-salesforce-org-looks-like": "/scorecard",
+	"salesforce-health-scorecard":              scorecardPath,
+	"what-a-healthy-salesforce-org-looks-like": scorecardPath,
 }

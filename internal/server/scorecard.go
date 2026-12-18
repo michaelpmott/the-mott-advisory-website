@@ -15,6 +15,9 @@ import (
 )
 
 const (
+	// scorecardPath is where the org health scorecard is served.
+	scorecardPath = "/org-health-scorecard"
+
 	// maxFormBytes is far more than a real scorecard form needs.
 	maxFormBytes = 16 << 10
 
@@ -126,7 +129,7 @@ func (s *Server) handleScorecard(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) renderScorecard(w http.ResponseWriter, r *http.Request, status int, answers []int) {
 	site := s.site(r)
-	site.CanonicalURL = s.cfg.SiteURL + "/scorecard"
+	site.CanonicalURL = s.cfg.SiteURL + scorecardPath
 	data := scorecardData{
 		Site:    site,
 		Areas:   scorecardAreas(answers),
@@ -148,7 +151,7 @@ func (s *Server) renderScorecard(w http.ResponseWriter, r *http.Request, status 
 
 // redirectToScorecard handles someone opening a results address directly.
 func redirectToScorecard(w http.ResponseWriter, r *http.Request) {
-	http.Redirect(w, r, "/scorecard", http.StatusSeeOther)
+	http.Redirect(w, r, scorecardPath, http.StatusSeeOther)
 }
 
 func (s *Server) handleScorecardResults(w http.ResponseWriter, r *http.Request) {
@@ -278,7 +281,7 @@ func resultsEmail(d scorecardResultsData) string {
 	}
 	fmt.Fprintf(&b, "\nIf you’d like to talk it through, you can book a free 30-minute call:\n%s\n", d.BookingURL)
 	fmt.Fprintf(&b, "\n%s\n%s\n", d.OwnerName, d.BusinessName)
-	fmt.Fprintf(&b, "\nYou’re getting this because this address was entered at %s/scorecard. You haven’t been added to a mailing list.\n", d.SiteURL)
+	fmt.Fprintf(&b, "\nYou’re getting this because this address was entered at %s%s. You haven’t been added to a mailing list.\n", d.SiteURL, scorecardPath)
 	return b.String()
 }
 

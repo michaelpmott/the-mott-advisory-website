@@ -51,9 +51,8 @@ type Site struct {
 	// CanonicalURL is this page's absolute URL. Empty leaves out the
 	// canonical and og:url tags, as on a 404 page.
 	CanonicalURL string
-	// ContactEmail and LinkedInURL are shown in the footer when set.
-	ContactEmail string
-	LinkedInURL  string
+	// LinkedInURL is shown in the footer when set.
+	LinkedInURL string
 	// GTMID is the Google Tag Manager container ID. Empty means the page
 	// loads no analytics.
 	GTMID string

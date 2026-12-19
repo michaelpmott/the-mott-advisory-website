@@ -192,7 +192,6 @@ func (s *Server) site(r *http.Request) content.Site {
 	site.CSPNonce = cspNonce(r)
 	site.SiteURL = s.cfg.SiteURL
 	site.CanonicalURL = s.cfg.SiteURL + r.URL.Path
-	site.ContactEmail = s.cfg.ContactEmail
 	site.LinkedInURL = s.cfg.LinkedInURL
 	return site
 }

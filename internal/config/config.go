@@ -13,8 +13,8 @@ import (
 
 type Config struct {
 	Port string
-	// ContactEmail is shown in the footer. Empty hides it. It's also where
-	// scorecard notifications go.
+	// ContactEmail is where scorecard notifications go and where visitors
+	// replying to their results reach. It is never shown on the site.
 	ContactEmail string
 	// EmailFrom is the Forward Email alias that sends scorecard results, and
 	// ForwardEmailToken is the account's API token.

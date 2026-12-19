@@ -85,12 +85,16 @@ func TestMetaTags(t *testing.T) {
 	}
 
 	home := get("/")
+	for _, path := range []string{"/", "/privacy", "/org-health-scorecard"} {
+		if strings.Contains(get(path), "hi@example.com") {
+			t.Errorf("%s shows the contact email", path)
+		}
+	}
 	for _, want := range []string{
 		`<link rel="canonical" href="https://example.com/">`,
 		`<meta property="og:type" content="website">`,
 		`<meta property="og:title" content="Fractional Salesforce Architect | The Mott Advisory">`,
 		`<link rel="icon" href="/static/favicon.svg"`,
-		`href="mailto:hi@example.com"`,
 		`href="https://linkedin.example/in/me"`,
 		`<meta property="og:image" content="https://example.com/static/og-image.png">`,
 		`<meta name="twitter:card" content="summary_large_image">`,
@@ -148,7 +152,7 @@ func TestFooterHidesUnsetContactLinks(t *testing.T) {
 	}
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
-	if body := rec.Body.String(); strings.Contains(body, "mailto:") || strings.Contains(body, "footer-links") {
+	if body := rec.Body.String(); strings.Contains(body, "footer-links") {
 		t.Error("footer should show no contact links when none are configured")
 	}
 }

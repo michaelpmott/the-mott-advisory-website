@@ -13,21 +13,7 @@ Where I help:
 → Data you can trust: Resolve duplicates, harden fragile integrations, and get to reporting that sales and finance agree on
 → Org consolidation: Bring Salesforce orgs together after an acquisition while your sales teams keep selling
 
-How it works:
-
-Scope and pace are shaped around your team. The order stays the same.
-
-Step 1: Discovery & Roadmap (usually 1–3 months)
-• A thorough review of your architecture, security model, and automation
-• A ranked list of risks, explained in terms of business impact
-• A sequenced roadmap sized for your team, budget, and priorities
-
-Step 2: Ongoing Architecture Oversight (usually a few days a month)
-• Design reviews every two weeks, before work is built
-• Hands-on coaching that grows your admins' skills
-• A monthly, jargon-free update for leadership
-
-Your admins, developers, or SI partner keep doing the build. I set direction and keep the work in the right order. If a partner is building, I also review the SOW, the designs, and what's delivered.
+Most engagements start with a 1–3 month discovery and roadmap, then move to ongoing oversight, usually a few days a month. Your admins, developers, or SI partner keep doing the build. I set direction and keep the work in the right order.
 
 Why me:
 
